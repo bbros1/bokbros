@@ -22,6 +22,9 @@
     <div class="cards">
       <button class="card" data-game="ttt"><div class="ico">&#10060;&#11093;</div><h3>Tic-Tac-Toe: OP Edition</h3><p>Power-ups, big boards, unbeatable AI.</p></button>
       <button class="card" data-game="snake"><div class="ico">&#128013;</div><h3>Snake</h3><p>24x24 grid. Eat fruit, don't touch walls or yourself.</p></button>
+      <button class="card" data-game="dodge"><div class="ico">&#9732;&#65039;</div><h3>Asteroid Dodge</h3><p>You're a little astronaut. Don't get hit.</p></button>
+      <button class="card" data-game="hockey"><div class="ico">&#127954;</div><h3>Air Hockey</h3><p>Smack the puck past the computer. First to 7.</p></button>
+      <button class="card" data-game="tag"><div class="ico">&#127939;</div><h3>Tag</h3><p>Two players. Don't be "it" when the 60 seconds end.</p></button>
       <button class="card" data-game="rps"><div class="ico">&#9994;</div><h3>Rock Paper Scissors+</h3><p>Best-of matches, power-ups, a smart opponent.</p></button>
     </div>
   </main>
@@ -68,6 +71,49 @@
     <p class="hint">Arrow keys or WASD to steer (swipe on touch screens). Eat the fruit to grow. Touching a wall or your own body ends the game. You get 2 lives. Every 5 fruits is a new level, and the snake speeds up from slow to fast by level 10. Each fruit is worth 1 point and 2 XP. Space restarts.</p>
   </section>
 
+  <section id="dodge" hidden>
+    <button class="back" id="dback">&larr; Hub</button>
+    <h2>Asteroid Dodge</h2>
+    <div class="status" id="dstatus">Press an arrow key, WASD or Space to start</div>
+    <canvas id="dcanvas" width="480" height="560"></canvas>
+    <div class="namebox" id="nb-dodge" hidden><span id="nbm-dodge"></span> <input id="nbi-dodge" maxlength="12" placeholder="Your name"> <button id="nbb-dodge">Save score</button></div>
+    <div class="score">Score <b id="dscore">0</b> &middot; Best <b id="dbest">0</b></div>
+    <div class="lb"><h3>Leaderboard: high scores</h3><ol id="lb-dodge"></ol></div>
+    <p class="hint">Move your astronaut with the arrow keys or WASD (or drag on a touch screen). Falling asteroids get faster and more frequent the longer you survive. You have 3 lives, and you're briefly invincible after a hit. Score is 10 points per second survived, and every 50 points gives 1 XP. Space starts a new run.</p>
+  </section>
+
+  <section id="hockey" hidden>
+    <button class="back" id="hback">&larr; Hub</button>
+    <h2>Air Hockey</h2>
+    <div class="controls">
+      <label>Opponent
+        <select id="hopp">
+          <option value="easy">Computer: Easy</option>
+          <option value="hard" selected>Computer: Hard</option>
+          <option value="friend">Friend (same screen)</option>
+        </select>
+      </label>
+      <button id="hnew">New game</button>
+    </div>
+    <div class="status" id="hstatus">Click the table or press Space to start</div>
+    <div class="rscore"><span id="hn1">You</span> <b id="hs1">0</b> : <b id="hs2">0</b> <span id="hn2">Computer</span></div>
+    <canvas id="hcanvas" width="400" height="640"></canvas>
+    <div class="namebox" id="nb-hockey" hidden><span id="nbm-hockey"></span> <input id="nbi-hockey" maxlength="12" placeholder="Your name"> <button id="nbb-hockey">Save score</button></div>
+    <div class="lb"><h3>Leaderboard: best win streak vs computer</h3><ol id="lb-hockey"></ol></div>
+    <p class="hint">First to 7 goals wins. Move your paddle (bottom) with the mouse or by dragging on a touch screen, or use the arrow keys / WASD. In Friend mode, Player 1 uses the mouse or arrow keys and Player 2 (top) uses WASD. Hits you make while moving fast send the puck faster. Beating Hard gives +60 XP, Easy +20 XP, a loss +5. Space starts or restarts.</p>
+  </section>
+
+  <section id="tag" hidden>
+    <button class="back" id="tback">&larr; Hub</button>
+    <h2>Tag</h2>
+    <div class="status" id="tstatus">Press Space to start</div>
+    <div class="rscore">&#9201; <b id="ttime">60</b>s &nbsp;&middot;&nbsp; Player 1 wins <b id="tw1">0</b> : <b id="tw2">0</b> Player 2 wins</div>
+    <canvas id="tcanvas" width="640" height="480"></canvas>
+    <div class="namebox" id="nb-tag" hidden><span id="nbm-tag"></span> <input id="nbi-tag" maxlength="12" placeholder="Winner's name"> <button id="nbb-tag">Save win</button></div>
+    <div class="lb"><h3>Leaderboard: most wins</h3><ol id="lb-tag"></ol></div>
+    <p class="hint"><b>Player 1 (cyan):</b> W A S D. <b>Player 2 (magenta):</b> arrow keys. One of you starts as <b>IT</b> (red ring). Touch the other player to tag them and pass it on. You can't be tagged back for a moment after a tag. When the 60-second timer ends, <b>whoever is IT loses</b>. Whoever is IT runs slightly faster. Space starts a new game.</p>
+  </section>
+
   <section id="rps" hidden>
     <button class="back" id="rback">&larr; Hub</button>
     <h2>Rock Paper Scissors+</h2>
@@ -104,5 +150,8 @@
   <script src="app.js"></script>
   <script src="snake.js"></script>
   <script src="rps.js"></script>
+  <script src="dodge.js"></script>
+  <script src="hockey.js"></script>
+  <script src="tag.js"></script>
 </body>
 </html>

@@ -33,7 +33,7 @@ select { background:var(--panel); color:var(--txt); border:1px solid #2b2b55; bo
 .cell.win { background:#2d2a10; border-color:var(--acc); animation:pulse .6s infinite alternate; }
 .cell.target { border-color:#ff4a4a; box-shadow:0 0 12px #ff4a4a88; }
 @keyframes pulse { to { transform:scale(1.07); } }
-#scanvas { display:block; margin:0 auto; width:min(92vw,480px); height:auto; background:#0e0e1e; border:2px solid #2b2b55; border-radius:12px; touch-action:none; }
+#scanvas, #dcanvas, #hcanvas, #tcanvas { display:block; margin:0 auto; width:min(92vw,480px); height:auto; background:#0e0e1e; border:2px solid #2b2b55; border-radius:12px; touch-action:none; }
 .pl { color:var(--mut); font-size:.85rem; display:flex; align-items:center; gap:.4rem; }
 .pl input { background:var(--panel); color:var(--txt); border:1px solid #2b2b55; border-radius:8px; padding:.4rem .6rem; font:inherit; width:9rem; }
 .lb { max-width:340px; margin:1.5rem auto 0; background:var(--panel); border:1px solid #2b2b55; border-radius:12px; padding:.8rem 1.2rem; }
@@ -42,6 +42,7 @@ select { background:var(--panel); color:var(--txt); border:1px solid #2b2b55; bo
 .lb li { padding:.15rem 0; }
 .lb li span { float:right; color:var(--x); font-weight:700; }
 .lb li.me { color:var(--acc); }
+.lb .slot { color:#4a4a70; }
 .lb .empty { color:var(--mut); list-style:none; margin-left:-1.4rem; }
 .namebox { max-width:480px; margin:1rem auto 0; background:#2d2a10; border:1px solid var(--acc); border-radius:12px; padding:.8rem 1rem; text-align:center; }
 .namebox input { background:var(--bg); color:var(--txt); border:1px solid #2b2b55; border-radius:8px; padding:.4rem .6rem; font:inherit; width:9rem; margin:.4rem .3rem 0; }
@@ -56,6 +57,9 @@ select { background:var(--panel); color:var(--txt); border:1px solid #2b2b55; bo
 .rchoices button { width:96px; height:96px; font-size:2.6rem; background:var(--panel); border:2px solid #2b2b55; border-radius:16px; cursor:pointer; color:var(--txt); transition:transform .1s; }
 .rchoices button:hover:not(:disabled) { transform:translateY(-4px); border-color:var(--x); }
 .rchoices button:disabled { opacity:.4; cursor:not-allowed; }
+#hcanvas { width:min(92vw,400px); }
+#hnew { background:var(--panel); color:var(--txt); border:1px solid #2b2b55; border-radius:8px; padding:.5rem .9rem; font:inherit; cursor:pointer; }
+#tcanvas { width:min(94vw,640px); }
 .powers { display:flex; justify-content:center; gap:.8rem; margin:1rem 0; flex-wrap:wrap; }
 .pbtn { background:var(--panel); color:var(--txt); border:1px solid var(--acc); border-radius:10px; padding:.55rem 1rem; font:inherit; cursor:pointer; }
 .pbtn.armed { background:var(--acc); color:#111; }
