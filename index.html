@@ -27,6 +27,7 @@
       <button class="card" data-game="tag"><div class="ico">&#127939;</div><h3>Tag</h3><p>Two players. Don't be "it" when the 60 seconds end.</p></button>
       <button class="card" data-game="food"><div class="ico">&#127828;</div><h3>Munch Money</h3><p>Eat food to earn coins, then buy fancier food.</p></button>
       <button class="card" data-game="flappy"><div class="ico">&#127846;</div><h3>Hoppy Pop</h3><p>Hop a melting popsicle past the suns.</p></button>
+      <button class="card" data-game="potato"><div class="ico">&#129364;</div><h3>Potato Merge</h3><p>Drop potatoes. Match two to grow a bigger spud.</p></button>
       <button class="card" data-game="rps"><div class="ico">&#9994;</div><h3>Rock Paper Scissors+</h3><p>Best-of matches, power-ups, a smart opponent.</p></button>
     </div>
   </main>
@@ -142,6 +143,18 @@
     <p class="hint">You're a popsicle, and it's hot out. Click, tap, or press Space or the up arrow to hop. Squeeze through the gap between the <b>suns</b> to score a point and cool down a bit. The sun is always warming you up (watch the <b>Melt</b> bar), and <b>touching a sun burns you</b> and melts you fast, without earning a point. At 100% melt you're a puddle. Some columns are <b>ice</b> instead of suns: smash into one for <b>+3 bonus points</b> and a big cool-down. The ground and ceiling end the run too, and the suns get faster as you go. Every 5 points gives 1 XP. Press Space or click to try again.</p>
   </section>
 
+  <section id="potato" hidden>
+    <button class="back" id="pback">&larr; Hub</button>
+    <h2>Potato Merge</h2>
+    <div class="status" id="pstatus">Move the mouse and click to drop a potato</div>
+    <canvas id="pcanvas" width="400" height="560"></canvas>
+    <div class="namebox" id="nb-potato" hidden><span id="nbm-potato"></span> <input id="nbi-potato" maxlength="12" placeholder="Your name"> <button id="nbb-potato">Save score</button></div>
+    <div class="score">Score <b id="pscore">0</b> &middot; Best <b id="pbest">0</b> &middot; Biggest potato <b id="pbig">Tater Tot</b></div>
+    <div class="legend" id="plegend"></div>
+    <div class="lb"><h3>Leaderboard: high scores</h3><ol id="lb-potato"></ol></div>
+    <p class="hint">Move the mouse (or drag on a touch screen, or use the left and right arrow keys) to aim, then click, tap or press Space to drop the potato into the pot. When <b>two of the same potato touch, they merge</b> into the next, bigger kind, following the chain shown above. Bigger merges score more. If potatoes pile up over the red line for too long, the game is over. Every 250 points gives 1 XP.</p>
+  </section>
+
   <section id="rps" hidden>
     <button class="back" id="rback">&larr; Hub</button>
     <h2>Rock Paper Scissors+</h2>
@@ -183,5 +196,6 @@
   <script src="tag.js"></script>
   <script src="food.js"></script>
   <script src="flappy.js"></script>
+  <script src="potato.js"></script>
 </body>
 </html>
