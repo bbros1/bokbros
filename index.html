@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bok Bros Arcade</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>BOK BROS <span>ARCADE</span></h1>
+    <label class="pl">Player <input id="pname" maxlength="12" placeholder="Your name"></label>
+    <div class="xp" title="Experience points">
+      <div class="lvl">LV <b id="lvl">1</b></div>
+      <div class="bar"><div id="xpfill"></div></div>
+      <div class="xptxt"><span id="xptxt">0 / 100 XP</span></div>
+    </div>
+  </header>
+
+  <main id="hub">
+    <h2>Pick a game</h2>
+    <div class="cards">
+      <button class="card" data-game="ttt"><div class="ico">&#10060;&#11093;</div><h3>Tic-Tac-Toe: OP Edition</h3><p>Power-ups, big boards, unbeatable AI.</p></button>
+      <button class="card" data-game="snake"><div class="ico">&#128013;</div><h3>Snake</h3><p>24x24 grid. Eat fruit, don't touch walls or yourself.</p></button>
+      <div class="card soon"><div class="ico">&#127183;</div><h3>Memory Match</h3><p>Coming soon</p></div>
+      <div class="card soon"><div class="ico">&#9994;</div><h3>Rock Paper Scissors+</h3><p>Coming soon</p></div>
+    </div>
+  </main>
+
+  <section id="ttt" hidden>
+    <button class="back" id="back">&larr; Hub</button>
+    <h2>Tic-Tac-Toe: OP Edition</h2>
+    <div class="controls">
+      <label>Opponent
+        <select id="opp">
+          <option value="friend">Friend (same screen)</option>
+          <option value="easy">Computer: Easy</option>
+          <option value="hard" selected>Computer: Unbeatable</option>
+        </select>
+      </label>
+      <label>Board
+        <select id="size">
+          <option value="3">3x3 (get 3)</option>
+          <option value="5">5x5 (get 4)</option>
+        </select>
+      </label>
+      <label class="chk"><input type="checkbox" id="pow" checked> Power-ups</label>
+      <button id="new">New game</button>
+    </div>
+    <div id="status" class="status"></div>
+    <div id="board" class="board"></div>
+    <div id="powers" class="powers"></div>
+    <div class="score">
+      Wins <b id="sw">0</b> &middot; Losses <b id="sl">0</b> &middot; Draws <b id="sd">0</b> &middot; Streak <b id="ss">0</b>
+    </div>
+    <div class="lb"><h3>Leaderboard: best win streak vs computer</h3><ol id="lb-ttt"></ol></div>
+    <p class="hint">You are X and go first. Power-ups: <b>Erase</b> removes an opponent mark (uses your turn). <b>Double</b> (unlocks at LV 2) lets you place two marks in one turn. The computer doesn't get power-ups. That's the OP part.</p>
+  </section>
+
+  <section id="snake" hidden>
+    <button class="back" id="sback">&larr; Hub</button>
+    <h2>Snake</h2>
+    <div class="status" id="sstatus">Press an arrow key or WASD to start</div>
+    <canvas id="scanvas" width="480" height="480"></canvas>
+    <div class="score">Level <b id="slevel">1</b> &middot; Lives <b id="slives">❤❤</b> &middot; Score <b id="sscore">0</b> &middot; Best <b id="sbest">0</b></div>
+    <div class="lb"><h3>Leaderboard: high scores</h3><ol id="lb-snake"></ol></div>
+    <p class="hint">Arrow keys or WASD to steer (swipe on touch screens). Eat the fruit to grow. Touching a wall or your own body ends the game. You get 2 lives. Every 5 fruits is a new level, and the snake speeds up from slow to fast by level 10. Each fruit is worth 1 point and 2 XP. Space restarts.</p>
+  </section>
+
+  <script src="config.js"></script>
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+  <script src="snake.js"></script>
+</body>
+</html>
