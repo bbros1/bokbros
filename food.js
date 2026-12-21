@@ -2,17 +2,17 @@
 // ---------- Munch Money: eat food for coins, spend coins on fancier food ----------
 (function () {
   const FOODS = [ // buying costs 'cost', eating pays 'val'
-    { id: 'banana', e: '🍌', n: 'Banana', cost: 10, val: 18 },
-    { id: 'hotdog', e: '🌭', n: 'Hot Dog', cost: 40, val: 75 },
-    { id: 'mystery1', e: '🎁', n: 'Mystery Box', cost: 2000, val: 5000, mystery: true },
-    { id: 'burger', e: '🍔', n: 'Hamburger', cost: 150, val: 300 },
-    { id: 'pizza', e: '🍕', n: 'Pizza Slice', cost: 500, val: 1100 },
-    { id: 'taco', e: '🌮', n: 'Taco', cost: 1500, val: 3500 },
-    { id: 'sushi', e: '🍣', n: 'Sushi', cost: 4000, val: 10000 },
-    { id: 'steak', e: '🥩', n: 'Steak', cost: 10000, val: 27000 },
-    { id: 'cake', e: '🍰', n: 'Fancy Cake', cost: 30000, val: 90000 },
-    { id: 'mystery2', e: '🎁', n: 'Mystery Feast', cost: 50000, val: 150000, mystery: true },
-    { id: 'lobster', e: '🦞', n: 'Lobster', cost: 100000, val: 330000 }
+    { id: 'banana', e: '🍌', n: 'Banana', cost: 10, val: 14 },
+    { id: 'hotdog', e: '🌭', n: 'Hot Dog', cost: 40, val: 56 },
+    { id: 'mystery1', e: '🎁', n: 'Mystery Box', cost: 2000, val: 3000, mystery: true },
+    { id: 'burger', e: '🍔', n: 'Hamburger', cost: 150, val: 200 },
+    { id: 'pizza', e: '🍕', n: 'Pizza Slice', cost: 500, val: 680 },
+    { id: 'taco', e: '🌮', n: 'Taco', cost: 1500, val: 2000 },
+    { id: 'sushi', e: '🍣', n: 'Sushi', cost: 4000, val: 5400 },
+    { id: 'steak', e: '🥩', n: 'Steak', cost: 10000, val: 13500 },
+    { id: 'cake', e: '🍰', n: 'Fancy Cake', cost: 30000, val: 40000 },
+    { id: 'mystery2', e: '🎁', n: 'Mystery Feast', cost: 50000, val: 90000, mystery: true },
+    { id: 'lobster', e: '🦞', n: 'Lobster', cost: 100000, val: 135000 }
   ];
   const BAD_CHANCE = 0.7, PENALTY = 100000; // mystery foods: 70% chance of a RED piece that costs 100,000 coins; a good piece pays double
   const BAD_REGULAR = 0.1, REGULAR_PENALTY_X = 10; // regular foods: 10% chance of a bad piece that costs 10x the food's price
