@@ -39,28 +39,44 @@ async function renderLB(game) { // shared leaderboard from Supabase; falls back 
   });
   if (offline) { const li = document.createElement('li'); li.className = 'empty'; li.textContent = 'Offline: showing scores saved on this device only.'; ol.appendChild(li); }
 }
+// send to Supabase if it beats this name's best score stored online; show any error to the player
+async function pushScore(game, name, value) {
+  try {
+    const mine = await db.select('scores', 'select=score&game=eq.' + game + '&name=eq.' + encodeURIComponent(name) + '&order=score.desc&limit=1');
+    if (!mine.length || value > mine[0].score) await db.insert('scores', { game, name, score: value });
+  } catch (e) {
+    const m = $('nbm-' + game); if (m) { m.textContent = 'Could not save to the online leaderboard: ' + e.message; m.parentElement.hidden = false; }
+    console.error(e);
+  }
+  renderLB(game);
+}
 function submitScore(game, value) { // keeps each player's best, top 10
   if (!(value > 0)) return;
   const lb = loadLB(), rows = lb[game] || [], name = playerName();
   const mine = rows.find(r => r.name === name);
-  const improved = !mine || value > mine.score;
   if (!mine) rows.push({ name, score: value }); else if (value > mine.score) mine.score = value;
   rows.sort((a, b) => b.score - a.score);
   lb[game] = rows.slice(0, 10);
   localStorage.setItem('bokbros_lb', JSON.stringify(lb));
-  if (improved) db.insert('scores', { game, name, score: value }).catch(() => {}).finally(() => renderLB(game));
-  else renderLB(game);
+  pushScore(game, name, value);
 }
 // shown at game over: asks for a name, then saves the score to the shared leaderboard
 function askName(game, value) {
   const inp = $('nbi-' + game), btn = $('nbb-' + game);
+  if (save.name) { // name already known: save automatically, no need to press Save again
+    $('pname').value = save.name; inp.hidden = true; btn.hidden = true; $('nb-' + game).hidden = false;
+    $('nbm-' + game).textContent = 'Score ' + value + ' saved to the leaderboard as ' + save.name + '. (Change your name in the Player box at the top.)';
+    submitScore(game, value);
+    return;
+  }
   $('nbm-' + game).textContent = 'Score ' + value + '! Enter your name to save it to the leaderboard:';
   inp.value = save.name || ''; inp.hidden = false; btn.hidden = false; $('nb-' + game).hidden = false; inp.focus();
   const go = () => {
     const n = inp.value.trim(); if (!n) { inp.focus(); return; }
     save.name = n; persist(); $('pname').value = n;
+    $('nbm-' + game).textContent = 'Saving...';
     submitScore(game, value);
-    $('nbm-' + game).textContent = 'Saved to the leaderboard as ' + n + '!';
+    setTimeout(() => { if ($('nbm-' + game).textContent === 'Saving...') $('nbm-' + game).textContent = 'Saved to the leaderboard as ' + n + '!'; }, 1500);
     inp.hidden = true; btn.hidden = true;
   };
   btn.onclick = go;
