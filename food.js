@@ -15,6 +15,7 @@
     { id: 'lobster', e: '🦞', n: 'Lobster', cost: 100000, val: 330000 }
   ];
   const BAD_CHANCE = 0.7, PENALTY = 100000; // mystery foods: 70% chance of a RED piece that costs 100,000 coins; a good piece pays double
+  const BAD_REGULAR = 0.1, REGULAR_PENALTY_X = 10; // regular foods: 10% chance of a bad piece that costs 10x the food's price
   const HELPERS = [{ ms: 0 }, { ms: 2000, cost: 500 }, { ms: 1000, cost: 3000 }, { ms: 500, cost: 15000 }];
   const el = id => document.getElementById(id);
   const fmt = n => Math.floor(n).toLocaleString();
@@ -62,6 +63,13 @@
       }
       render(); return;
     }
+    if (Math.random() < BAD_REGULAR) { // a bad piece hiding in regular food
+      fd.inv[id]--; bite();
+      const loss = Math.min(fd.coins, f.cost * REGULAR_PENALTY_X); fd.coins -= loss; persist();
+      pop('-' + fmt(loss)); el('fstatus').style.color = '#ff4a4a';
+      el('fstatus').textContent = '🔴 Yuck, a bad ' + f.n + '! You lost ' + fmt(loss) + ' coins.';
+      render(); return;
+    }
     el('fstatus').style.color = '';
     fd.inv[id]--; bite(); earn(f.val); pop('+' + fmt(f.val)); el('fstatus').textContent = 'Yum! You ate a ' + f.n + ' ' + f.e + ' and earned ' + fmt(f.val) + ' coins.'; render();
   }
@@ -88,7 +96,7 @@
     const shop = el('fshop'); shop.innerHTML = '';
     FOODS.forEach(f => {
       const c = document.createElement('div'); c.className = 'fcard';
-      c.innerHTML = '<div class="fe">' + f.e + '</div><h4>' + f.n + '</h4><p>Costs 🪙 ' + fmt(f.cost) + '</p><p>' + (f.mystery ? 'Good piece: +' + fmt(f.val * 2) + ' (x2)<br><b style="color:#ff6b6b">' + Math.round(BAD_CHANCE * 100) + '% RED: -' + fmt(PENALTY) + '</b>' : 'Eat for +' + fmt(f.val)) + '</p><p>In stock: <span class="stock">' + (fd.inv[f.id] || 0) + '</span></p>';
+      c.innerHTML = '<div class="fe">' + f.e + '</div><h4>' + f.n + '</h4><p>Costs 🪙 ' + fmt(f.cost) + '</p><p>' + (f.mystery ? 'Good piece: +' + fmt(f.val * 2) + ' (x2)<br><b style="color:#ff6b6b">' + Math.round(BAD_CHANCE * 100) + '% RED: -' + fmt(PENALTY) + '</b>' : 'Eat for +' + fmt(f.val) + '<br><span style="color:#ff6b6b">' + Math.round(BAD_REGULAR * 100) + '% bad: -' + fmt(f.cost * REGULAR_PENALTY_X) + '</span>') + '</p><p>In stock: <span class="stock">' + (fd.inv[f.id] || 0) + '</span></p>';
       const b = document.createElement('button'); b.textContent = 'Buy'; b.disabled = fd.coins < f.cost; b.onclick = () => buy(f.id);
       const e = document.createElement('button'); e.textContent = 'Eat'; e.disabled = !(fd.inv[f.id] > 0); e.onclick = () => eat(f.id);
       c.appendChild(b); c.appendChild(e); shop.appendChild(c);
