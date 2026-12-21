@@ -26,6 +26,7 @@
       <button class="card" data-game="hockey"><div class="ico">&#127954;</div><h3>Air Hockey</h3><p>Smack the puck past the computer. First to 7.</p></button>
       <button class="card" data-game="tag"><div class="ico">&#127939;</div><h3>Tag</h3><p>Two players. Don't be "it" when the 60 seconds end.</p></button>
       <button class="card" data-game="food"><div class="ico">&#127828;</div><h3>Munch Money</h3><p>Eat food to earn coins, then buy fancier food.</p></button>
+      <button class="card" data-game="flappy"><div class="ico">&#127846;</div><h3>Hoppy Pop</h3><p>Hop a melting popsicle past the suns.</p></button>
       <button class="card" data-game="rps"><div class="ico">&#9994;</div><h3>Rock Paper Scissors+</h3><p>Best-of matches, power-ups, a smart opponent.</p></button>
     </div>
   </main>
@@ -130,6 +131,17 @@
     <p class="hint">Click the apple to earn a coin. <b>Buy</b> a food with coins, then <b>Eat</b> it to earn more coins than it cost. Fancier foods pay back more. Even regular foods can hide a <b>bad piece</b> (about 1 in 10), which costs you 10 times what the food cost. <b>Mystery</b> foods are a gamble: most pieces are <b>bad</b>: about 7 in 10 are a <b>RED</b> piece that costs you <b>100,000 coins</b> (you can't go below 0). The good pieces pay <b>double</b>. A <b>Helper</b> eats your normal stock automatically (never the mystery foods), and upgrades eat faster. Every 50 foods you eat gives 1 XP. <b>Your progress resets when you go back to the hub</b>, so save your food eaten to the leaderboard first.</p>
   </section>
 
+  <section id="flappy" hidden>
+    <button class="back" id="flback">&larr; Hub</button>
+    <h2>Hoppy Pop</h2>
+    <div class="status" id="flstatus">Click, tap or press Space to hop</div>
+    <canvas id="flcanvas" width="400" height="600"></canvas>
+    <div class="namebox" id="nb-flappy" hidden><span id="nbm-flappy"></span> <input id="nbi-flappy" maxlength="12" placeholder="Your name"> <button id="nbb-flappy">Save score</button></div>
+    <div class="score">Score <b id="flscore">0</b> &middot; Best <b id="flbest">0</b></div>
+    <div class="lb"><h3>Leaderboard: high scores</h3><ol id="lb-flappy"></ol></div>
+    <p class="hint">You're a popsicle, and it's hot out. Click, tap, or press Space or the up arrow to hop. Squeeze through the gap between the <b>suns</b> to score a point and cool down a bit. The sun is always warming you up (watch the <b>Melt</b> bar), and <b>touching a sun burns you</b> and melts you fast, without earning a point. At 100% melt you're a puddle. Some columns are <b>ice</b> instead of suns: smash into one for <b>+3 bonus points</b> and a big cool-down. The ground and ceiling end the run too, and the suns get faster as you go. Every 5 points gives 1 XP. Press Space or click to try again.</p>
+  </section>
+
   <section id="rps" hidden>
     <button class="back" id="rback">&larr; Hub</button>
     <h2>Rock Paper Scissors+</h2>
@@ -170,5 +182,6 @@
   <script src="hockey.js"></script>
   <script src="tag.js"></script>
   <script src="food.js"></script>
+  <script src="flappy.js"></script>
 </body>
 </html>
