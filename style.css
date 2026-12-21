@@ -60,6 +60,26 @@ select { background:var(--panel); color:var(--txt); border:1px solid #2b2b55; bo
 #hcanvas { width:min(92vw,400px); }
 #hnew { background:var(--panel); color:var(--txt); border:1px solid #2b2b55; border-radius:8px; padding:.5rem .9rem; font:inherit; cursor:pointer; }
 #tcanvas { width:min(94vw,640px); }
+.coinbar { text-align:center; font-size:1.8rem; margin:.4rem 0; }
+.coinbar b { color:var(--acc); }
+.plate-wrap { position:relative; display:flex; justify-content:center; margin:.6rem 0; }
+#fplate { width:150px; height:150px; border-radius:50%; font-size:5rem; background:var(--panel); border:3px solid var(--acc); cursor:pointer; box-shadow:0 0 24px #ffd23e44; transition:transform .08s; }
+#fplate:active, #fplate.chew { transform:scale(.9); }
+#fpop { position:absolute; left:50%; top:0; pointer-events:none; }
+#fpop span { position:absolute; transform:translateX(-50%); color:var(--acc); font-weight:800; font-size:1.3rem; animation:rise .9s forwards; white-space:nowrap; }
+@keyframes rise { from { opacity:1; top:20px; } to { opacity:0; top:-50px; } }
+.shop { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:.8rem; margin-top:1rem; }
+.fcard { background:var(--panel); border:1px solid #2b2b55; border-radius:12px; padding:.8rem; text-align:center; }
+.fcard .fe { font-size:2.2rem; }
+.fcard h4 { margin:.2rem 0; }
+.fcard p { margin:.1rem 0; font-size:.8rem; color:var(--mut); }
+.fcard .stock { color:var(--x); font-weight:700; }
+.fcard button { margin:.35rem .15rem 0; background:var(--bg); color:var(--txt); border:1px solid var(--acc); border-radius:8px; padding:.35rem .7rem; font:inherit; cursor:pointer; }
+.fcard button:disabled { opacity:.35; cursor:not-allowed; border-color:#2b2b55; }
+.helperbox { max-width:420px; margin:1rem auto 0; background:var(--panel); border:1px solid #2b2b55; border-radius:12px; padding:.8rem 1rem; text-align:center; }
+.helperbox button { margin-top:.4rem; background:var(--acc); color:#111; border:0; border-radius:8px; padding:.45rem .9rem; font:inherit; font-weight:700; cursor:pointer; }
+.helperbox button:disabled { opacity:.4; cursor:not-allowed; }
+.linkbtn { background:none; border:0; color:var(--mut); text-decoration:underline; cursor:pointer; font:inherit; }
 .powers { display:flex; justify-content:center; gap:.8rem; margin:1rem 0; flex-wrap:wrap; }
 .pbtn { background:var(--panel); color:var(--txt); border:1px solid var(--acc); border-radius:10px; padding:.55rem 1rem; font:inherit; cursor:pointer; }
 .pbtn.armed { background:var(--acc); color:#111; }

@@ -25,6 +25,7 @@
       <button class="card" data-game="dodge"><div class="ico">&#9732;&#65039;</div><h3>Asteroid Dodge</h3><p>You're a little astronaut. Don't get hit.</p></button>
       <button class="card" data-game="hockey"><div class="ico">&#127954;</div><h3>Air Hockey</h3><p>Smack the puck past the computer. First to 7.</p></button>
       <button class="card" data-game="tag"><div class="ico">&#127939;</div><h3>Tag</h3><p>Two players. Don't be "it" when the 60 seconds end.</p></button>
+      <button class="card" data-game="food"><div class="ico">&#127828;</div><h3>Munch Money</h3><p>Eat food to earn coins, then buy fancier food.</p></button>
       <button class="card" data-game="rps"><div class="ico">&#9994;</div><h3>Rock Paper Scissors+</h3><p>Best-of matches, power-ups, a smart opponent.</p></button>
     </div>
   </main>
@@ -114,6 +115,18 @@
     <p class="hint"><b>Player 1 (cyan):</b> W A S D. <b>Player 2 (magenta):</b> arrow keys. One of you starts as <b>IT</b> (red ring). Touch the other player to tag them and pass it on. You can't be tagged back for a moment after a tag. When the 60-second timer ends, <b>whoever is IT loses</b>. Whoever is IT runs slightly faster. Space starts a new game.</p>
   </section>
 
+  <section id="food" hidden>
+    <button class="back" id="fback">&larr; Hub</button>
+    <h2>Munch Money</h2>
+    <div class="coinbar">&#129689; <b id="fcoins">0</b> coins</div>
+    <div class="plate-wrap"><button id="fplate" title="Eat the apple"><span>&#127822;</span></button><div id="fpop"></div></div>
+    <div class="status" id="fstatus">Click the apple to take a bite and earn a coin!</div>
+    <div id="fshop" class="shop"></div>
+    <div id="fhelper" class="helperbox"></div>
+    <div class="score">Total coins earned <b id="ftotal">0</b> &middot; <button id="freset" class="linkbtn">Reset progress</button></div>
+    <p class="hint">Click the apple to earn a coin. <b>Buy</b> a food with coins, then <b>Eat</b> it to earn more coins than it cost. Fancier foods pay back more. A <b>Helper</b> eats your stock automatically, and upgrades eat faster. Every 500 coins you earn also gives 5 XP. Progress is saved in this browser.</p>
+  </section>
+
   <section id="rps" hidden>
     <button class="back" id="rback">&larr; Hub</button>
     <h2>Rock Paper Scissors+</h2>
@@ -153,5 +166,6 @@
   <script src="dodge.js"></script>
   <script src="hockey.js"></script>
   <script src="tag.js"></script>
+  <script src="food.js"></script>
 </body>
 </html>
