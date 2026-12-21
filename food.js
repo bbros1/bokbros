@@ -4,25 +4,28 @@
   const FOODS = [ // buying costs 'cost', eating pays 'val'
     { id: 'banana', e: '🍌', n: 'Banana', cost: 10, val: 18 },
     { id: 'hotdog', e: '🌭', n: 'Hot Dog', cost: 40, val: 75 },
+    { id: 'mystery1', e: '🎁', n: 'Mystery Box', cost: 2000, val: 5000, mystery: true },
     { id: 'burger', e: '🍔', n: 'Hamburger', cost: 150, val: 300 },
     { id: 'pizza', e: '🍕', n: 'Pizza Slice', cost: 500, val: 1100 },
     { id: 'taco', e: '🌮', n: 'Taco', cost: 1500, val: 3500 },
     { id: 'sushi', e: '🍣', n: 'Sushi', cost: 4000, val: 10000 },
     { id: 'steak', e: '🥩', n: 'Steak', cost: 10000, val: 27000 },
     { id: 'cake', e: '🍰', n: 'Fancy Cake', cost: 30000, val: 90000 },
+    { id: 'mystery2', e: '🎁', n: 'Mystery Feast', cost: 50000, val: 150000, mystery: true },
     { id: 'lobster', e: '🦞', n: 'Lobster', cost: 100000, val: 330000 }
   ];
+  const BAD_CHANCE = 0.7, PENALTY = 100000; // mystery foods: 70% chance of a RED piece that costs 100,000 coins; a good piece pays double
   const HELPERS = [{ ms: 0 }, { ms: 2000, cost: 500 }, { ms: 1000, cost: 3000 }, { ms: 500, cost: 15000 }];
   const el = id => document.getElementById(id);
   const fmt = n => Math.floor(n).toLocaleString();
   save.fd = save.fd || {};
   const fd = save.fd;
-  const init = () => { fd.coins = fd.coins || 0; fd.total = fd.total || 0; fd.inv = fd.inv || {}; fd.helper = fd.helper || 0; fd.xp = fd.xp || 0; };
+  const init = () => { fd.coins = fd.coins || 0; fd.total = fd.total || 0; fd.inv = fd.inv || {}; fd.helper = fd.helper || 0; fd.xp = fd.xp || 0; fd.eaten = fd.eaten || 0; };
   init();
   let timer, acc = 0;
 
   document.querySelector('[data-game="food"]').onclick = () => {
-    el('hub').hidden = true; el('food').hidden = false; render();
+    el('hub').hidden = true; el('food').hidden = false; render(); hideName('food'); renderLB('food');
     timer = setInterval(helperTick, 250);
   };
   el('fback').onclick = () => { clearInterval(timer); el('food').hidden = true; el('hub').hidden = false; };
@@ -38,13 +41,29 @@
   }
   function earn(n) {
     fd.coins += n; fd.total += n;
-    const owed = Math.floor(fd.total / 500) - fd.xp; // 5 XP for every 500 coins earned
-    if (owed > 0) { fd.xp += owed; addXP(owed * 5); }
     persist();
+  }
+  function bite() { // 1 XP for every 50 foods eaten (not tied to coins, so big payouts don't inflate XP)
+    fd.eaten++;
+    const owed = Math.floor(fd.eaten / 50) - fd.xp;
+    if (owed > 0) { fd.xp += owed; addXP(owed); }
   }
   function eat(id) {
     const f = FOODS.find(x => x.id === id); if (!f || !(fd.inv[id] > 0)) return;
-    fd.inv[id]--; earn(f.val); pop('+' + fmt(f.val)); el('fstatus').textContent = 'Yum! You ate a ' + f.n + ' ' + f.e + ' and earned ' + fmt(f.val) + ' coins.'; render();
+    if (f.mystery) { // gamble: good piece pays x2, the red piece takes 100,000 coins (never below 0)
+      fd.inv[id]--; bite();
+      if (Math.random() < BAD_CHANCE) {
+        const loss = Math.min(fd.coins, PENALTY); fd.coins -= loss; persist();
+        pop('-' + fmt(loss)); el('fstatus').style.color = '#ff4a4a';
+        el('fstatus').textContent = '🔴 You ate the RED one! You lost ' + fmt(loss) + ' coins.';
+      } else {
+        const gain = f.val * 2; earn(gain); pop('x2! +' + fmt(gain)); el('fstatus').style.color = '#5cf07a';
+        el('fstatus').textContent = '✨ Good piece! Coins times two: +' + fmt(gain) + ' coins.';
+      }
+      render(); return;
+    }
+    el('fstatus').style.color = '';
+    fd.inv[id]--; bite(); earn(f.val); pop('+' + fmt(f.val)); el('fstatus').textContent = 'Yum! You ate a ' + f.n + ' ' + f.e + ' and earned ' + fmt(f.val) + ' coins.'; render();
   }
   function buy(id) {
     const f = FOODS.find(x => x.id === id); if (!f || fd.coins < f.cost) return;
@@ -54,18 +73,22 @@
   function helperTick() {
     const h = HELPERS[fd.helper]; if (!h.ms) return;
     acc += 250; if (acc < h.ms) return; acc = 0;
-    const best = FOODS.filter(f => fd.inv[f.id] > 0).sort((a, b) => b.val - a.val)[0];
+    const best = FOODS.filter(f => !f.mystery && fd.inv[f.id] > 0).sort((a, b) => b.val - a.val)[0];
     if (best) eat(best.id);
   }
 
-  el('fplate').onclick = () => { earn(1); pop('+1'); el('fstatus').textContent = 'Crunch! +1 coin.'; render(); };
+  el('fsubmit').onclick = () => {
+    if (!(fd.eaten > 0)) { el('fstatus').textContent = 'Eat something first, then save your score!'; return; }
+    askName('food', fd.eaten, 'You have eaten ' + fmt(fd.eaten) + ' foods! Enter your name to save it to the leaderboard:');
+  };
+  el('fplate').onclick = () => { bite(); earn(1); pop('+1'); el('fstatus').textContent = 'Crunch! +1 coin.'; render(); };
 
   function render() {
-    el('fcoins').textContent = fmt(fd.coins); el('ftotal').textContent = fmt(fd.total);
+    el('fcoins').textContent = fmt(fd.coins); el('ftotal').textContent = fmt(fd.total); el('featen').textContent = fmt(fd.eaten);
     const shop = el('fshop'); shop.innerHTML = '';
     FOODS.forEach(f => {
       const c = document.createElement('div'); c.className = 'fcard';
-      c.innerHTML = '<div class="fe">' + f.e + '</div><h4>' + f.n + '</h4><p>Costs 🪙 ' + fmt(f.cost) + '</p><p>Eat for +' + fmt(f.val) + '</p><p>In stock: <span class="stock">' + (fd.inv[f.id] || 0) + '</span></p>';
+      c.innerHTML = '<div class="fe">' + f.e + '</div><h4>' + f.n + '</h4><p>Costs 🪙 ' + fmt(f.cost) + '</p><p>' + (f.mystery ? 'Good piece: +' + fmt(f.val * 2) + ' (x2)<br><b style="color:#ff6b6b">' + Math.round(BAD_CHANCE * 100) + '% RED: -' + fmt(PENALTY) + '</b>' : 'Eat for +' + fmt(f.val)) + '</p><p>In stock: <span class="stock">' + (fd.inv[f.id] || 0) + '</span></p>';
       const b = document.createElement('button'); b.textContent = 'Buy'; b.disabled = fd.coins < f.cost; b.onclick = () => buy(f.id);
       const e = document.createElement('button'); e.textContent = 'Eat'; e.disabled = !(fd.inv[f.id] > 0); e.onclick = () => eat(f.id);
       c.appendChild(b); c.appendChild(e); shop.appendChild(c);

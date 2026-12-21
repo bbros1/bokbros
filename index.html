@@ -123,8 +123,11 @@
     <div class="status" id="fstatus">Click the apple to take a bite and earn a coin!</div>
     <div id="fshop" class="shop"></div>
     <div id="fhelper" class="helperbox"></div>
-    <div class="score">Total coins earned <b id="ftotal">0</b> &middot; <button id="freset" class="linkbtn">Reset progress</button></div>
-    <p class="hint">Click the apple to earn a coin. <b>Buy</b> a food with coins, then <b>Eat</b> it to earn more coins than it cost. Fancier foods pay back more. A <b>Helper</b> eats your stock automatically, and upgrades eat faster. Every 500 coins you earn also gives 5 XP. Progress is saved in this browser.</p>
+    <div class="score">Food eaten <b id="featen">0</b> &middot; Total coins earned <b id="ftotal">0</b> &middot; <button id="freset" class="linkbtn">Reset progress</button></div>
+    <div class="powers"><button class="pbtn" id="fsubmit">Save my food eaten to the leaderboard</button></div>
+    <div class="namebox" id="nb-food" hidden><span id="nbm-food"></span> <input id="nbi-food" maxlength="12" placeholder="Your name"> <button id="nbb-food">Save score</button></div>
+    <div class="lb"><h3>Leaderboard: most food eaten</h3><ol id="lb-food"></ol></div>
+    <p class="hint">Click the apple to earn a coin. <b>Buy</b> a food with coins, then <b>Eat</b> it to earn more coins than it cost. Fancier foods pay back more. <b>Mystery</b> foods are a gamble: most pieces are <b>bad</b>: about 7 in 10 are a <b>RED</b> piece that costs you <b>100,000 coins</b> (you can't go below 0). The good pieces pay <b>double</b>. A <b>Helper</b> eats your normal stock automatically (never the mystery foods), and upgrades eat faster. Every 50 foods you eat gives 1 XP. Progress is saved in this browser.</p>
   </section>
 
   <section id="rps" hidden>
