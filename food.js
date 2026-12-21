@@ -29,7 +29,12 @@
     el('hub').hidden = true; el('food').hidden = false; render(); hideName('food'); renderLB('food');
     timer = setInterval(helperTick, 250);
   };
-  el('fback').onclick = () => { clearInterval(timer); el('food').hidden = true; el('hub').hidden = false; };
+  el('fback').onclick = () => { // leaving to the hub starts the next run fresh
+    clearInterval(timer); acc = 0;
+    Object.keys(fd).forEach(k => delete fd[k]); init(); persist();
+    el('fstatus').style.color = ''; el('fstatus').textContent = 'Click the apple to take a bite and earn a coin!';
+    el('food').hidden = true; el('hub').hidden = false;
+  };
   el('freset').onclick = () => {
     if (!confirm('Reset all Munch Money progress? This cannot be undone.')) return;
     Object.keys(fd).forEach(k => delete fd[k]); init(); persist(); render();
