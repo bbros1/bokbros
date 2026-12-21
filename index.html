@@ -49,12 +49,13 @@
     </div>
     <div id="status" class="status"></div>
     <div id="board" class="board"></div>
+    <div class="namebox" id="nb-ttt" hidden><span id="nbm-ttt"></span> <input id="nbi-ttt" maxlength="12" placeholder="Your name"> <button id="nbb-ttt">Save score</button></div>
     <div id="powers" class="powers"></div>
     <div class="score">
       Wins <b id="sw">0</b> &middot; Losses <b id="sl">0</b> &middot; Draws <b id="sd">0</b> &middot; Streak <b id="ss">0</b>
     </div>
     <div class="lb"><h3>Leaderboard: best win streak vs computer</h3><ol id="lb-ttt"></ol></div>
-    <p class="hint">You are X and go first. Power-ups: <b>Erase</b> removes an opponent mark (uses your turn). <b>Double</b> (unlocks at LV 2) lets you place two marks in one turn. The computer doesn't get power-ups. That's the OP part.</p>
+    <p class="hint">You are X and go first. Power-ups: <b>Erase</b> removes an opponent mark (uses your turn). <b>Double</b> (5x5 board only, unlocks at LV 2) lets you place two marks in one turn. The computer doesn't get power-ups. That's the OP part.</p>
   </section>
 
   <section id="snake" hidden>
@@ -62,6 +63,7 @@
     <h2>Snake</h2>
     <div class="status" id="sstatus">Press an arrow key or WASD to start</div>
     <canvas id="scanvas" width="480" height="480"></canvas>
+    <div class="namebox" id="nb-snake" hidden><span id="nbm-snake"></span> <input id="nbi-snake" maxlength="12" placeholder="Your name"> <button id="nbb-snake">Save score</button></div>
     <div class="score">Level <b id="slevel">1</b> &middot; Lives <b id="slives">❤❤</b> &middot; Score <b id="sscore">0</b> &middot; Best <b id="sbest">0</b></div>
     <div class="lb"><h3>Leaderboard: high scores</h3><ol id="lb-snake"></ol></div>
     <p class="hint">Arrow keys or WASD to steer (swipe on touch screens). Eat the fruit to grow. Touching a wall or your own body ends the game. You get 2 lives. Every 5 fruits is a new level, and the snake speeds up from slow to fast by level 10. Each fruit is worth 1 point and 2 XP. Space restarts.</p>

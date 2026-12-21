@@ -2,14 +2,17 @@
 // ---------- XP / progression (saved in the browser) ----------
 const save = JSON.parse(localStorage.getItem('bokbros') || '{"xp":0,"w":0,"l":0,"d":0,"streak":0}');
 const persist = () => localStorage.setItem('bokbros', JSON.stringify(save));
-const level = () => Math.floor(save.xp / 100) + 1;
+// XP needed to finish level L is 100 + 50*(L-1): 100, 150, 200, 250, ... so each level takes more than the last
+const need = L => 100 + 50 * (L - 1);
+function levelInfo() { let L = 1, left = save.xp; while (left >= need(L)) { left -= need(L); L++; } return { L, into: left, need: need(L) }; }
+const level = () => levelInfo().L;
 const $ = id => document.getElementById(id);
 
 function renderXP() {
-  $('lvl').textContent = level();
-  const into = save.xp % 100;
-  $('xpfill').style.width = into + '%';
-  $('xptxt').textContent = into + ' / 100 XP';
+  const { L, into, need: n } = levelInfo();
+  $('lvl').textContent = L;
+  $('xpfill').style.width = (into / n * 100) + '%';
+  $('xptxt').textContent = into + ' / ' + n + ' XP';
   $('sw').textContent = save.w; $('sl').textContent = save.l; $('sd').textContent = save.d; $('ss').textContent = save.streak;
 }
 function addXP(n) { save.xp += n; persist(); renderXP(); }
@@ -17,10 +20,15 @@ function addXP(n) { save.xp += n; persist(); renderXP(); }
 // ---------- player name + leaderboards (saved in this browser) ----------
 const playerName = () => ($('pname').value.trim() || 'Player');
 function loadLB() { return JSON.parse(localStorage.getItem('bokbros_lb') || '{"ttt":[],"snake":[]}'); }
-function renderLB(game) {
+async function renderLB(game) { // shared leaderboard from Supabase; falls back to this browser's scores if offline
   const ol = $('lb-' + game); if (!ol) return;
+  let rows, offline = false;
+  try {
+    const all = await db.select('scores', 'select=name,score&game=eq.' + game + '&order=score.desc&limit=200');
+    const best = new Map(); all.forEach(r => { if (!best.has(r.name)) best.set(r.name, r.score); });
+    rows = [...best].map(([name, score]) => ({ name, score })).slice(0, 10);
+  } catch (e) { rows = loadLB()[game] || []; offline = true; }
   ol.innerHTML = '';
-  const rows = loadLB()[game] || [];
   if (!rows.length) { const li = document.createElement('li'); li.className = 'empty'; li.textContent = 'No scores yet. Be the first!'; ol.appendChild(li); return; }
   rows.forEach(r => {
     const li = document.createElement('li');
@@ -29,17 +37,37 @@ function renderLB(game) {
     const s = document.createElement('span'); s.textContent = r.score; li.appendChild(s);
     ol.appendChild(li);
   });
+  if (offline) { const li = document.createElement('li'); li.className = 'empty'; li.textContent = 'Offline: showing scores saved on this device only.'; ol.appendChild(li); }
 }
 function submitScore(game, value) { // keeps each player's best, top 10
   if (!(value > 0)) return;
   const lb = loadLB(), rows = lb[game] || [], name = playerName();
   const mine = rows.find(r => r.name === name);
+  const improved = !mine || value > mine.score;
   if (!mine) rows.push({ name, score: value }); else if (value > mine.score) mine.score = value;
   rows.sort((a, b) => b.score - a.score);
   lb[game] = rows.slice(0, 10);
   localStorage.setItem('bokbros_lb', JSON.stringify(lb));
-  renderLB(game);
+  if (improved) db.insert('scores', { game, name, score: value }).catch(() => {}).finally(() => renderLB(game));
+  else renderLB(game);
 }
+// shown at game over: asks for a name, then saves the score to the shared leaderboard
+function askName(game, value) {
+  const inp = $('nbi-' + game), btn = $('nbb-' + game);
+  $('nbm-' + game).textContent = 'Score ' + value + '! Enter your name to save it to the leaderboard:';
+  inp.value = save.name || ''; inp.hidden = false; btn.hidden = false; $('nb-' + game).hidden = false; inp.focus();
+  const go = () => {
+    const n = inp.value.trim(); if (!n) { inp.focus(); return; }
+    save.name = n; persist(); $('pname').value = n;
+    submitScore(game, value);
+    $('nbm-' + game).textContent = 'Saved to the leaderboard as ' + n + '!';
+    inp.hidden = true; btn.hidden = true;
+  };
+  btn.onclick = go;
+  inp.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') go(); }; // typing a name must not steer the snake
+}
+const hideName = game => { $('nb-' + game).hidden = true; };
+
 $('pname').value = save.name || '';
 $('pname').addEventListener('input', () => { save.name = $('pname').value.trim(); persist(); renderLB('ttt'); renderLB('snake'); });
 
@@ -73,9 +101,9 @@ function newGame() {
   buildWindows();
   board = Array(N * N).fill(null); turn = 'X'; over = false; armed = null; winLine = [];
   const usePow = $('pow').checked;
-  const mk = () => usePow ? { erase: 1, double: level() >= 2 ? 1 : 0 } : { erase: 0, double: 0 };
+  const mk = () => usePow ? { erase: 1, double: level() >= 2 && N === 5 ? 1 : 0 } : { erase: 0, double: 0 };
   powers = { X: mk(), O: $('opp').value === 'friend' ? mk() : { erase: 0, double: 0 } };
-  render(); renderLB('ttt');
+  render(); renderLB('ttt'); hideName('ttt');
 }
 
 function render() {
@@ -102,6 +130,7 @@ function render() {
     for (const [key, label] of [['erase', 'Erase'], ['double', 'Double']]) {
       const b = document.createElement('button');
       b.className = 'pbtn' + (armed === key ? ' armed' : '');
+      if (key === 'double' && N !== 5) continue; // Double is a 5x5-only power-up
       const locked = key === 'double' && level() < 2;
       b.textContent = locked ? label + ' (unlocks LV 2)' : label + ' x' + powers[me][key];
       b.disabled = over || isCpuTurn() || locked || powers[me][key] < 1;
@@ -143,11 +172,11 @@ function checkEnd() {
 
 function finish(p) {
   const opp = $('opp').value, vsCpu = opp !== 'friend';
-  let msg;
-  if (!p) { msg = "It's a draw!"; if (vsCpu) { save.d++; save.streak = 0; addXP(10); } }
+  let msg; const prev = save.streak;
+  if (!p) { msg = "It's a draw!"; if (vsCpu) { save.d++; save.streak = 0; addXP(10); if (prev > 0) askName('ttt', prev); } }
   else if (!vsCpu) { msg = p + ' wins!'; }
-  else if (p === 'X') { msg = 'You win! +' + (opp === 'hard' ? 100 : 20) + ' XP'; save.w++; save.streak++; submitScore('ttt', save.streak); addXP(opp === 'hard' ? 100 : 20); }
-  else { msg = 'Computer wins. +5 XP'; save.l++; save.streak = 0; addXP(5); }
+  else if (p === 'X') { msg = 'You win! +' + (opp === 'hard' ? 100 : 20) + ' XP'; save.w++; save.streak++; askName('ttt', save.streak); addXP(opp === 'hard' ? 100 : 20); }
+  else { msg = 'Computer wins. +5 XP'; save.l++; save.streak = 0; addXP(5); if (prev > 0) askName('ttt', prev); else msg += ' Win games in a row to reach the leaderboard.'; }
   render(); $('status').textContent = msg; persist(); renderXP();
 }
 

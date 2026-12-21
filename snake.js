@@ -26,7 +26,7 @@
   function reset() {
     clearInterval(timer);
     startPos(); score = 0; level = 1; lives = 2; alive = true;
-    placeFruit(); hud(); renderLB('snake');
+    placeFruit(); hud(); renderLB('snake'); hideName('snake');
     document.getElementById('sbest').textContent = save.snakeBest || 0;
     document.getElementById('sstatus').textContent = 'Press an arrow key or WASD to start';
     draw();
@@ -84,7 +84,7 @@
     const xp = score * 2;
     if (score > (save.snakeBest || 0)) { save.snakeBest = score; document.getElementById('sbest').textContent = score; }
     persist();
-    submitScore('snake', score);
+    if (score > 0) askName('snake', score);
     if (xp) addXP(xp);
     document.getElementById('sstatus').textContent = msg + ' Score ' + score + (xp ? ' (+' + xp + ' XP)' : '') + '. Press Space to retry.';
     draw();

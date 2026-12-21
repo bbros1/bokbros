@@ -43,6 +43,9 @@ select { background:var(--panel); color:var(--txt); border:1px solid #2b2b55; bo
 .lb li span { float:right; color:var(--x); font-weight:700; }
 .lb li.me { color:var(--acc); }
 .lb .empty { color:var(--mut); list-style:none; margin-left:-1.4rem; }
+.namebox { max-width:480px; margin:1rem auto 0; background:#2d2a10; border:1px solid var(--acc); border-radius:12px; padding:.8rem 1rem; text-align:center; }
+.namebox input { background:var(--bg); color:var(--txt); border:1px solid #2b2b55; border-radius:8px; padding:.4rem .6rem; font:inherit; width:9rem; margin:.4rem .3rem 0; }
+.namebox button { background:var(--acc); color:#111; border:0; border-radius:8px; padding:.45rem .9rem; font:inherit; font-weight:700; cursor:pointer; margin-top:.4rem; }
 .powers { display:flex; justify-content:center; gap:.8rem; margin:1rem 0; flex-wrap:wrap; }
 .pbtn { background:var(--panel); color:var(--txt); border:1px solid var(--acc); border-radius:10px; padding:.55rem 1rem; font:inherit; cursor:pointer; }
 .pbtn.armed { background:var(--acc); color:#111; }
