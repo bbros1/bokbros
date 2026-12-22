@@ -7,6 +7,31 @@
   let p, rocks, stars, lives, t, spawnT, state = 'ready', inv, raf, last, score, touch = null;
   const keys = {};
 
+  // ----- astronaut customization (saved in the browser) -----
+  const SUITS = ['#ff9f3e', '#42a5f5', '#ec407a', '#66bb6a', '#ab47bc', '#ef5350', '#f5f5f5', '#ffd54f', '#37474f'];
+  const VISORS = ['#3ef0ff', '#ff4fd8', '#ffd23e', '#76ff03', '#ff5252', '#b388ff', '#222222'];
+  const FLAMES = ['#ffb347', '#40c4ff', '#69f0ae', '#ff4081', 'rainbow'];
+  const HATS = [['none', 'None'], ['antenna', '📡 Antenna'], ['crown', '👑 Crown'], ['party', '🎉 Party hat'], ['ears', '🐱 Cat ears'], ['halo', '😇 Halo'], ['cap', '🧢 Cap']];
+  const look = Object.assign({ suit: SUITS[0], visor: VISORS[0], flame: FLAMES[0], hat: 'none' }, save.dodgeLook || {});
+  function buildLook() {
+    const box = el('dlook'); box.innerHTML = '<h4>Customize your astronaut</h4>';
+    const row = (label, key, items) => {
+      const r = document.createElement('div'); r.className = 'row'; r.innerHTML = '<span>' + label + '</span>';
+      items.forEach(it => {
+        const val = Array.isArray(it) ? it[0] : it, b = document.createElement('button');
+        if (key === 'hat') { b.className = 'opt'; b.textContent = it[1]; }
+        else { b.className = 'sw'; b.title = val; b.style.background = val === 'rainbow' ? 'linear-gradient(135deg,#f44,#fd4,#4f4,#4df,#a4f)' : val; }
+        if (look[key] === val) b.classList.add('on');
+        b.onmousedown = e => e.preventDefault(); // keep keyboard focus off the buttons so Space still starts the game
+        b.onclick = () => { look[key] = val; save.dodgeLook = Object.assign({}, look); persist(); buildLook(); if (state !== 'play') draw(); };
+        r.appendChild(b);
+      });
+      box.appendChild(r);
+    };
+    row('Suit', 'suit', SUITS); row('Visor', 'visor', VISORS); row('Flame', 'flame', FLAMES); row('Hat', 'hat', HATS);
+  }
+  buildLook();
+
   el('hub').querySelector('[data-game="dodge"]').onclick = () => { el('hub').hidden = true; el('dodge').hidden = false; reset(); };
   el('dback').onclick = () => { cancelAnimationFrame(raf); state = 'ready'; el('dodge').hidden = true; el('hub').hidden = false; };
 
@@ -81,13 +106,20 @@
   function drawDude() {
     if (inv > 0 && Math.floor(inv * 10) % 2) return; // blink while invincible
     const { x, y } = p;
-    if (p.moving || state === 'play') { ctx.fillStyle = '#ffb347'; ctx.beginPath(); ctx.moveTo(x - 4, y + 14); ctx.lineTo(x + 4, y + 14); ctx.lineTo(x, y + 20 + Math.random() * 6); ctx.fill(); }
+    if (p.moving || state === 'play') { ctx.fillStyle = look.flame === 'rainbow' ? 'hsl(' + (Date.now() / 3 % 360) + ',100%,60%)' : look.flame; ctx.beginPath(); ctx.moveTo(x - 4, y + 14); ctx.lineTo(x + 4, y + 14); ctx.lineTo(x, y + 20 + Math.random() * 6); ctx.fill(); }
     ctx.fillStyle = '#cfd3ff'; ctx.fillRect(x - 6, y + 8, 4, 6); ctx.fillRect(x + 2, y + 8, 4, 6); // legs
     ctx.fillRect(x - 11, y - 3, 4, 8); ctx.fillRect(x + 7, y - 3, 4, 8);                            // arms
-    ctx.fillStyle = '#ff9f3e'; ctx.fillRect(x - 7, y - 4, 14, 13);                                  // body
+    ctx.fillStyle = look.suit; ctx.fillRect(x - 7, y - 4, 14, 13);                                  // body
     ctx.fillStyle = '#f4f4ff'; ctx.beginPath(); ctx.arc(x, y - 11, 8, 0, 7); ctx.fill();            // helmet
-    ctx.fillStyle = '#3ef0ff'; ctx.beginPath(); ctx.arc(x, y - 11, 5, 0, 7); ctx.fill();           // visor
+    ctx.fillStyle = look.visor; ctx.beginPath(); ctx.arc(x, y - 11, 5, 0, 7); ctx.fill();           // visor
     ctx.fillStyle = '#fff'; ctx.fillRect(x + 1, y - 14, 2, 2);                                      // glint
+    const hy = y - 19; // top of the helmet
+    if (look.hat === 'antenna') { ctx.strokeStyle = '#ccc'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, hy); ctx.lineTo(x + 3, hy - 9); ctx.stroke(); ctx.fillStyle = '#ff4081'; ctx.beginPath(); ctx.arc(x + 3, hy - 10, 3, 0, 7); ctx.fill(); }
+    else if (look.hat === 'crown') { ctx.fillStyle = '#ffd700'; ctx.beginPath(); ctx.moveTo(x - 8, hy + 3); ctx.lineTo(x - 8, hy - 7); ctx.lineTo(x - 4, hy - 2); ctx.lineTo(x, hy - 9); ctx.lineTo(x + 4, hy - 2); ctx.lineTo(x + 8, hy - 7); ctx.lineTo(x + 8, hy + 3); ctx.fill(); ctx.fillStyle = '#e53935'; ctx.fillRect(x - 1.5, hy - 2, 3, 3); }
+    else if (look.hat === 'party') { ctx.fillStyle = '#ab47bc'; ctx.beginPath(); ctx.moveTo(x - 6, hy + 3); ctx.lineTo(x + 6, hy + 3); ctx.lineTo(x, hy - 14); ctx.fill(); ctx.fillStyle = '#ffeb3b'; ctx.fillRect(x - 3, hy - 3, 6, 2); ctx.beginPath(); ctx.arc(x, hy - 15, 2.5, 0, 7); ctx.fill(); }
+    else if (look.hat === 'ears') { ctx.fillStyle = '#f4f4ff'; ctx.beginPath(); ctx.moveTo(x - 8, hy + 5); ctx.lineTo(x - 7, hy - 8); ctx.lineTo(x - 1, hy + 1); ctx.moveTo(x + 8, hy + 5); ctx.lineTo(x + 7, hy - 8); ctx.lineTo(x + 1, hy + 1); ctx.fill(); ctx.fillStyle = '#ff8fb1'; ctx.beginPath(); ctx.moveTo(x - 6.5, hy + 1); ctx.lineTo(x - 6, hy - 4); ctx.lineTo(x - 3, hy); ctx.moveTo(x + 6.5, hy + 1); ctx.lineTo(x + 6, hy - 4); ctx.lineTo(x + 3, hy); ctx.fill(); }
+    else if (look.hat === 'halo') { ctx.strokeStyle = '#ffe566'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.ellipse(x, hy - 4, 8, 3, 0, 0, 7); ctx.stroke(); }
+    else if (look.hat === 'cap') { ctx.fillStyle = '#e53935'; ctx.beginPath(); ctx.arc(x, hy + 4, 8, Math.PI, 0); ctx.fill(); ctx.fillRect(x, hy + 3, 12, 3); }
   }
 
   function draw() {
