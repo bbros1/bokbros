@@ -32,6 +32,9 @@
       <button class="card" data-game="egg"><div class="ico">&#129370;</div><h3>Egg Heist</h3><p>Sneak past a snake, gorilla, whale and more to steal their eggs.</p></button>
       <button class="card" data-game="gorilla"><div class="ico">&#129421;</div><h3>Gorilla Merge</h3><p>Drag gorillas together to merge them. Defeat the zookeepers.</p></button>
       <button class="card" data-game="bounce"><div class="ico">&#127849;</div><h3>Bounce Bites</h3><p>Bounce around a field full of food. Customize your blob!</p></button>
+      <button class="card" data-game="redlight"><div class="ico">&#128678;</div><h3>Red Light, Green Light</h3><p>Run when it's green. Freeze when the doll turns around.</p></button>
+      <button class="card" data-game="hunt"><div class="ico">&#127968;</div><h3>Apple's Hide &amp; Seek</h3><p>You're an apple in a big house. Find your friends hiding in every room.</p></button>
+      <button class="card" data-game="snowman"><div class="ico">&#9924;</div><h3>Snowman Dodge</h3><p>Jump and duck to dodge snowballs, and keep your hat on!</p></button>
       <button class="card" data-game="rps"><div class="ico">&#9994;</div><h3>Rock Paper Scissors+</h3><p>Best-of matches, power-ups, a smart opponent.</p></button>
     </div>
   </main>
@@ -207,6 +210,40 @@
     <p class="hint">The field is covered in food! Your blob <b>bounces toward your mouse or finger</b> (or use the arrow keys or WASD) and eats whatever it lands on. You have <b>45 seconds</b>. Fancier food is worth more points (🍎 1, 🍕 2, 🍩 3, 🍣 4, 🦞 5), and eating things <b>quickly one after another builds a combo</b> up to x5. A golden ⭐ is worth 10 points and adds 3 seconds. Your blob grows a little as it eats. Use the <b>Customize your blob</b> panel to change its color, face and hat. Your look is remembered. Every 100 points gives 1 XP. Press Space to play again.</p>
   </section>
 
+  <section id="redlight" hidden>
+    <button class="back" id="rlback">&larr; Hub</button>
+    <h2>Red Light, Green Light</h2>
+    <div class="status" id="rlstatus">Hold Up, W, Space or your finger to run. Press to start!</div>
+    <canvas id="rlcanvas" width="480" height="600"></canvas>
+    <div class="namebox" id="nb-redlight" hidden><span id="nbm-redlight"></span> <input id="nbi-redlight" maxlength="12" placeholder="Your name"> <button id="nbb-redlight">Save score</button></div>
+    <div class="score">Rounds cleared <b id="rlscore">0</b> &middot; Best <b id="rlbest">0</b></div>
+    <div class="lb"><h3>Leaderboard: most rounds cleared</h3><ol id="lb-redlight"></ol></div>
+    <p class="hint"><b>Hold</b> the up arrow, W, Space, the mouse button or your finger to <b>run</b> toward the finish line at the top. <b>Let go to stop.</b> When the doll turns around and the light goes <b>red</b>, you must be standing perfectly still, or you're eliminated. You also get caught if you're still moving when she finishes turning. The doll gets faster, the green lights get shorter and the time limit gets tighter each round. You can also nudge left and right with A and D or the side arrows (that counts as moving too). Clear a round to earn 1 point and 2 XP. Press Space to play again.</p>
+  </section>
+
+  <section id="hunt" hidden>
+    <button class="back" id="hnback">&larr; Hub</button>
+    <h2>Apple's Hide &amp; Seek</h2>
+    <div class="status" id="hnstatus">Run with the arrow keys or A/D, jump with Up, W or Space. Stand next to furniture to search it!</div>
+    <canvas id="hncanvas" width="640" height="440"></canvas>
+    <div class="gbtns"><button class="pbtn" id="hnsniff">Call out "Where are you?" (E)</button></div>
+    <div class="namebox" id="nb-hunt" hidden><span id="nbm-hunt"></span> <input id="nbi-hunt" maxlength="12" placeholder="Your name"> <button id="nbb-hunt">Save score</button></div>
+    <div class="score">Score <b id="hnscore">0</b> &middot; Time <b id="hntime">180</b> &middot; Friends <b id="hnfound">0/10</b> &middot; Best <b id="hnbest">0</b></div>
+    <div class="lb"><h3>Leaderboard: best seekers</h3><ol id="lb-hunt"></ol></div>
+    <p class="hint">You're a little apple 🍎 in a <b>big 3-story house</b> (ground floor, upstairs and attic), and your <b>10 friends</b> (Banana, Pizza, Donut, Burger, Broccoli, Strawberry, Cheese, Carrot, Corn and Grapes) are hiding in the furniture. This is a <b>platformer</b>: <b>run</b> with the arrow keys or A and D, <b>jump</b> with Up, W or Space (hold for a higher jump), and press <b>Down or S</b> to drop through a floor. Climb the <b>stairs</b> at both ends of the house to reach the next floor, and jump up onto <b>shelves</b> to reach the hiding spots on them. <b>Stand next to a couch, bed, closet, car or box to search it</b>. A ring fills up, and then you find out what was hiding there: <b>a friend</b> (+100 points), <b>nothing</b>, or a <b>spooky spider 🕷️</b> that costs you 5 seconds. You have <b>180 seconds</b>. Stuck? Press <b>E</b> (or the button) to call out, and an arrow points toward the nearest hiding friend, but your voice takes a while to recover. On a touch screen, touch the side of the apple you want to run to, and touch above it to jump. The mini-map shows the house and the places you've already searched. Find all 10 friends for a bonus of 2 points per second left. Every 20 points gives 1 XP. Press Space to play again.</p>
+  </section>
+
+  <section id="snowman" hidden>
+    <button class="back" id="smback">&larr; Hub</button>
+    <h2>Snowman Dodge</h2>
+    <div class="status" id="smstatus">Move with the arrow keys or A/D, jump with Up, W or Space, duck with Down or S</div>
+    <canvas id="smcanvas" width="640" height="420"></canvas>
+    <div class="namebox" id="nb-snowman" hidden><span id="nbm-snowman"></span> <input id="nbi-snowman" maxlength="12" placeholder="Your name"> <button id="nbb-snowman">Save score</button></div>
+    <div class="score">Score <b id="smscore">0</b> &middot; Hits left <b id="smlives">3</b> &middot; Best <b id="smbest">0</b></div>
+    <div class="lb"><h3>Leaderboard: coolest snowmen</h3><ol id="lb-snowman"></ol></div>
+    <p class="hint">You're a snowman, and the kids have started a snowball fight! <b>Run</b> with the arrow keys or A and D, <b>jump</b> with Up, W or Space, and <b>duck</b> with Down or S. <b>Low snowballs roll along the ground</b>, so jump over them. <b>High snowballs fly at head height</b>, so duck under them. <b>Lobbed snowballs</b> come down from above at the spot marked on the ground, so run out of the way. Each hit knocks a piece off you: first your hat 🎩, then your carrot nose 🥕, and a third hit means you fall apart. The longer you survive, the faster and thicker the snowballs fly. You get 10 points per second survived and 5 for every snowball you dodge. Every 100 points gives 1 XP. On a touch screen, touch the side of the snowman you want to run to, touch above it to jump and below it to duck. Press Space to play again.</p>
+  </section>
+
   <section id="rps" hidden>
     <button class="back" id="rback">&larr; Hub</button>
     <h2>Rock Paper Scissors+</h2>
@@ -253,5 +290,8 @@
   <script src="egg.js"></script>
   <script src="gorilla.js"></script>
   <script src="bounce.js"></script>
+  <script src="redlight.js"></script>
+  <script src="hunt.js"></script>
+  <script src="snowman.js"></script>
 </body>
 </html>
