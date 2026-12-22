@@ -13,7 +13,8 @@
   document.querySelector('[data-game="gorilla"]').onclick = () => { el('hub').hidden = true; el('gorilla').hidden = false; open = true; reset(); last = performance.now(); raf = requestAnimationFrame(loop); };
   el('gback').onclick = () => { open = false; cancelAnimationFrame(raf); el('gorilla').hidden = true; el('hub').hidden = false; };
 
-  const cost = () => 10 + summons * 3;
+  const cost = () => 5 + summons;
+  const summonLv = () => Math.min(9, 1 + Math.floor(cleared / 5)); // +1 gorilla level for every 5 waves beaten
   const cellXY = i => ({ x: (i % COLS) * CELL + CELL / 2, y: BY + Math.floor(i / COLS) * CELL + CELL / 2 });
   function cellAt(x, y) { const c = Math.floor(x / CELL), r = Math.floor((y - BY) / CELL); return c < 0 || c >= COLS || r < 0 || r >= ROWS ? -1 : r * COLS + c; }
 
@@ -30,7 +31,7 @@
     const empty = board.map((g, i) => g ? -1 : i).filter(i => i >= 0);
     if (!empty.length) { el('gstatus').textContent = 'The board is full. Merge some gorillas first!'; return; }
     const i = empty[Math.floor(Math.random() * empty.length)];
-    board[i] = { lv: Math.random() < 0.1 ? 2 : 1, cd: 0 }; bananas -= cost(); summons++;
+    board[i] = { lv: summonLv() + (Math.random() < 0.1 ? 1 : 0), cd: 0 }; bananas -= cost(); summons++;
     burst(cellXY(i).x, cellXY(i).y, '#ffe082', 8);
   }
 
@@ -46,7 +47,7 @@
   el('gsummon').onclick = summon; el('gstart').onclick = startWave;
 
   function spawnKeeper(type) {
-    const base = 6 * Math.pow(1.3, wave - 1), sp = Math.min(32, 14 + wave * 0.35); // slower march
+    const base = 6 * Math.pow(1.38, wave - 1), sp = Math.min(32, 14 + wave * 0.35); // slower march
     const d = { reg: { hp: 1, sp: 1, e: '🤠', s: 26, dmg: 10 }, tall: { hp: 2.5, sp: 0.8, e: '🧑‍🌾', s: 32, dmg: 20 }, fast: { hp: 0.7, sp: 1.5, e: '🏃', s: 26, dmg: 8 }, boss: { hp: 10, sp: 0.6, e: '👮', s: 46, dmg: 50 } }[type];
     keepers.push({ lane: Math.floor(Math.random() * COLS), y: -20, hp: base * d.hp, max: base * d.hp, speed: sp * d.sp, e: d.e, s: d.s, dmg: d.dmg, type });
   }
