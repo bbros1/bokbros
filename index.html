@@ -29,6 +29,7 @@
       <button class="card" data-game="flappy"><div class="ico">&#127846;</div><h3>Hoppy Pop</h3><p>Hop a melting popsicle past the suns.</p></button>
       <button class="card" data-game="potato"><div class="ico">&#129364;</div><h3>Potato Merge</h3><p>Drop potatoes. Match two to grow a bigger spud.</p></button>
       <button class="card" data-game="dino"><div class="ico">&#129430;</div><h3>Dino Crossing</h3><p>Hop a dinosaur across roads, rivers and train tracks.</p></button>
+      <button class="card" data-game="egg"><div class="ico">&#129370;</div><h3>Egg Heist</h3><p>Sneak past a snake, gorilla, whale and more to steal their eggs.</p></button>
       <button class="card" data-game="rps"><div class="ico">&#9994;</div><h3>Rock Paper Scissors+</h3><p>Best-of matches, power-ups, a smart opponent.</p></button>
     </div>
   </main>
@@ -167,6 +168,17 @@
     <p class="hint">Hop forward with the up arrow or W, and sideways or back with the other arrow keys or WASD (or swipe, and tap to hop forward). <b>Roads:</b> don't get hit by cars and trucks. <b>Rivers:</b> hop onto the logs and ride them, because the water will get you. <b>Train tracks:</b> when the red lights flash, a train is coming. <b>Trees</b> block your way. Don't stand still for too long, or a pterodactyl will snatch you. Each row you cross is 1 point, and every 15 rows gives 1 XP. Press Space to try again.</p>
   </section>
 
+  <section id="egg" hidden>
+    <button class="back" id="eggback">&larr; Hub</button>
+    <h2>Egg Heist</h2>
+    <div class="status" id="eggstatus">Press an arrow key, WASD or Space to start</div>
+    <canvas id="eggcanvas" width="640" height="480"></canvas>
+    <div class="namebox" id="nb-egg" hidden><span id="nbm-egg"></span> <input id="nbi-egg" maxlength="12" placeholder="Your name"> <button id="nbb-egg">Save score</button></div>
+    <div class="score">Score <b id="eggscore">0</b> &middot; Lives <b id="egglives">&#10084;&#10084;&#10084;</b> &middot; Round <b id="egground">1</b> &middot; Best <b id="eggbest">0</b></div>
+    <div class="lb"><h3>Leaderboard: top thieves</h3><ol id="lb-egg"></ol></div>
+    <p class="hint">Move with the arrow keys or WASD (or hold a finger on the screen to walk toward it). Grab an egg from the nest on the right and carry it back to your basket on the left. Steal all 3 eggs to clear the round. Each round has a different guard: <b>Snake</b> slithers up and down the middle. <b>Gorilla</b> wakes up and watches you, so <b>freeze</b> when his eyes are open (👀) and move when he's asleep (💤). <b>Whale</b> spouts geysers where you stand. <b>Crocodiles</b> snap from holes after bubbling. <b>Dragon</b> breathes fire along rows and columns after a red warning. If you get caught, you drop your egg and lose a life. The basket is always safe. Each egg is 100 points, and a cleared round is 300 more. Every 300 points gives 1 XP. Press Space to try again.</p>
+  </section>
+
   <section id="rps" hidden>
     <button class="back" id="rback">&larr; Hub</button>
     <h2>Rock Paper Scissors+</h2>
@@ -210,5 +222,6 @@
   <script src="flappy.js"></script>
   <script src="potato.js"></script>
   <script src="dino.js"></script>
+  <script src="egg.js"></script>
 </body>
 </html>
