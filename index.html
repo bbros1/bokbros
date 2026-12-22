@@ -28,6 +28,7 @@
       <button class="card" data-game="food"><div class="ico">&#127828;</div><h3>Munch Money</h3><p>Eat food to earn coins, then buy fancier food.</p></button>
       <button class="card" data-game="flappy"><div class="ico">&#127846;</div><h3>Hoppy Pop</h3><p>Hop a melting popsicle past the suns.</p></button>
       <button class="card" data-game="potato"><div class="ico">&#129364;</div><h3>Potato Merge</h3><p>Drop potatoes. Match two to grow a bigger spud.</p></button>
+      <button class="card" data-game="dino"><div class="ico">&#129430;</div><h3>Dino Crossing</h3><p>Hop a dinosaur across roads, rivers and train tracks.</p></button>
       <button class="card" data-game="rps"><div class="ico">&#9994;</div><h3>Rock Paper Scissors+</h3><p>Best-of matches, power-ups, a smart opponent.</p></button>
     </div>
   </main>
@@ -155,6 +156,17 @@
     <p class="hint">Move the mouse (or drag on a touch screen, or use the left and right arrow keys) to aim, then click, tap or press Space to drop the potato into the pot. When <b>two of the same potato touch, they merge</b> into the next, bigger kind, following the chain shown above. Bigger merges score more. If potatoes pile up over the red line for too long, the game is over. Every 250 points gives 1 XP.</p>
   </section>
 
+  <section id="dino" hidden>
+    <button class="back" id="dinoback">&larr; Hub</button>
+    <h2>Dino Crossing</h2>
+    <div class="status" id="dinostatus">Press an arrow key, WASD or Space to start</div>
+    <canvas id="dinocanvas" width="432" height="576"></canvas>
+    <div class="namebox" id="nb-dino" hidden><span id="nbm-dino"></span> <input id="nbi-dino" maxlength="12" placeholder="Your name"> <button id="nbb-dino">Save score</button></div>
+    <div class="score">Rows crossed <b id="dinoscore">0</b> &middot; Best <b id="dinobest">0</b></div>
+    <div class="lb"><h3>Leaderboard: furthest crossing</h3><ol id="lb-dino"></ol></div>
+    <p class="hint">Hop forward with the up arrow or W, and sideways or back with the other arrow keys or WASD (or swipe, and tap to hop forward). <b>Roads:</b> don't get hit by cars and trucks. <b>Rivers:</b> hop onto the logs and ride them, because the water will get you. <b>Train tracks:</b> when the red lights flash, a train is coming. <b>Trees</b> block your way. Don't stand still for too long, or a pterodactyl will snatch you. Each row you cross is 1 point, and every 15 rows gives 1 XP. Press Space to try again.</p>
+  </section>
+
   <section id="rps" hidden>
     <button class="back" id="rback">&larr; Hub</button>
     <h2>Rock Paper Scissors+</h2>
@@ -197,5 +209,6 @@
   <script src="food.js"></script>
   <script src="flappy.js"></script>
   <script src="potato.js"></script>
+  <script src="dino.js"></script>
 </body>
 </html>
