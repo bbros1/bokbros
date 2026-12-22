@@ -4,6 +4,33 @@
   const W = 400, H = 600, GROUND = 70, SR = 31, GAP = 165, R = 13, BX = 100;
   const cv = document.getElementById('flcanvas'), ctx = cv.getContext('2d');
   const el = id => document.getElementById(id);
+  // ----- popsicle customization (saved in the browser) -----
+  const FLAVORS = [
+    { n: 'Strawberry', top: '#ff6fa5', bot: '#ffb3d1', line: '#d6407f' }, { n: 'Orange', top: '#ff9a3c', bot: '#ffc78a', line: '#d9731a' },
+    { n: 'Lemon', top: '#ffe24a', bot: '#fff1a0', line: '#c9a800' }, { n: 'Lime', top: '#7bdc4a', bot: '#bdf0a0', line: '#4a9e22' },
+    { n: 'Blueberry', top: '#4f8bff', bot: '#9dbcff', line: '#2a5bd1' }, { n: 'Grape', top: '#a259e6', bot: '#cfa6f5', line: '#7a2fc4' },
+    { n: 'Chocolate', top: '#8a5a3c', bot: '#b88868', line: '#5a331c' }, { n: 'Mint', top: '#46d9c0', bot: '#a8f0e2', line: '#1fa08a' },
+    { n: 'Rainbow', top: '#ff5a5a', bot: '#5ab0ff', line: '#6a4aa8', rainbow: true }];
+  const HATS = [['none', 'None'], ['crown', '👑 Crown'], ['party', '🎉 Party hat'], ['tophat', '🎩 Top hat'], ['cowboy', '🤠 Cowboy'], ['bow', '🎀 Bow'], ['shades', '😎 Shades'], ['beanie', '🧶 Beanie']];
+  const look = Object.assign({ flavor: 0, hat: 'none' }, save.popLook || {});
+  function buildLook() {
+    const box = el('flook'); box.innerHTML = '<h4>Customize your popsicle</h4>';
+    const row = (label, key, items) => {
+      const r = document.createElement('div'); r.className = 'row'; r.innerHTML = '<span>' + label + '</span>';
+      items.forEach((it, i) => {
+        const b = document.createElement('button'), val = key === 'hat' ? it[0] : i;
+        if (key === 'hat') { b.className = 'opt'; b.textContent = it[1]; }
+        else { b.className = 'sw'; b.title = it.n; b.style.background = it.rainbow ? 'linear-gradient(135deg,#f44,#fd4,#4f4,#4df,#a4f)' : 'linear-gradient(135deg,' + it.top + ',' + it.bot + ')'; }
+        if (look[key] === val) b.classList.add('on');
+        b.onmousedown = e => e.preventDefault(); // keep keyboard focus off the buttons so Space still hops
+        b.onclick = () => { look[key] = val; save.popLook = Object.assign({}, look); persist(); buildLook(); };
+        r.appendChild(b);
+      });
+      box.appendChild(r);
+    };
+    row('Flavor', 'flavor', FLAVORS); row('Hat', 'hat', HATS);
+  }
+  buildLook();
   let pop, pipes, drips, shards, score, melt, inv, state = 'ready', spawnT, speed, t = 0, overT = 0, groundX = 0, raf, last, open = false;
 
   document.querySelector('[data-game="flappy"]').onclick = () => {
@@ -104,14 +131,25 @@
     const f = Math.min(1, melt / 100), bw = 24, bh = 42 * (1 - 0.55 * f), by = -bh * 0.6;
     ctx.save(); ctx.translate(BX, pop.y); ctx.rotate(Math.max(-0.4, Math.min(0.9, pop.vy / 700)));
     ctx.fillStyle = '#d8a867'; rrect(-4, by + bh - 4, 8, 16, 3); ctx.fill(); // stick
-    const g = ctx.createLinearGradient(0, by, 0, by + bh); g.addColorStop(0, '#ff6fa5'); g.addColorStop(1, f > 0.5 ? '#ff9bbf' : '#ffb3d1');
+    const fl = FLAVORS[look.flavor] || FLAVORS[0], g = ctx.createLinearGradient(0, by, 0, by + bh);
+    if (fl.rainbow) { ['#ff5a5a', '#ffb347', '#ffe24a', '#7bdc4a', '#5ab0ff', '#a259e6'].forEach((c, i, a) => g.addColorStop(i / (a.length - 1), c)); } else { g.addColorStop(0, fl.top); g.addColorStop(1, fl.bot); }
     ctx.fillStyle = g; rrect(-bw / 2, by, bw, bh, 11); ctx.fill();
-    ctx.strokeStyle = '#d6407f'; ctx.lineWidth = 2; ctx.stroke();
+    if (f > 0.5) { ctx.fillStyle = 'rgba(255,255,255,.22)'; rrect(-bw / 2, by, bw, bh, 11); ctx.fill(); } // paler when melting
+    ctx.strokeStyle = fl.line; ctx.lineWidth = 2; ctx.stroke();
     ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-5, by + 12, 3.2, 0, 7); ctx.arc(5, by + 12, 3.2, 0, 7); ctx.fill();
     ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(-4, by + 12, 1.4, 0, 7); ctx.arc(6, by + 12, 1.4, 0, 7); ctx.fill();
     ctx.strokeStyle = '#8a1f4b'; ctx.lineWidth = 1.6; ctx.beginPath();
     if (f > 0.5) ctx.arc(0, by + 23, 4, Math.PI * 1.1, Math.PI * 1.9); else ctx.arc(0, by + 18, 4, 0.2, Math.PI - 0.2); // worried when melting, smiling when cool
     ctx.stroke();
+    // hat / accessory
+    const h = look.hat;
+    if (h === 'crown') { ctx.fillStyle = '#ffd700'; ctx.beginPath(); ctx.moveTo(-10, by + 3); ctx.lineTo(-10, by - 9); ctx.lineTo(-5, by - 3); ctx.lineTo(0, by - 12); ctx.lineTo(5, by - 3); ctx.lineTo(10, by - 9); ctx.lineTo(10, by + 3); ctx.fill(); ctx.fillStyle = '#e53935'; ctx.fillRect(-1.5, by - 4, 3, 3); }
+    else if (h === 'party') { ctx.fillStyle = '#ab47bc'; ctx.beginPath(); ctx.moveTo(-9, by + 4); ctx.lineTo(9, by + 4); ctx.lineTo(0, by - 22); ctx.fill(); ctx.fillStyle = '#ffeb3b'; ctx.fillRect(-5, by - 4, 10, 3); ctx.beginPath(); ctx.arc(0, by - 23, 3.5, 0, 7); ctx.fill(); }
+    else if (h === 'tophat') { ctx.fillStyle = '#212121'; ctx.fillRect(-14, by - 1, 28, 5); ctx.fillRect(-9, by - 20, 18, 20); ctx.fillStyle = '#e53935'; ctx.fillRect(-9, by - 7, 18, 4); }
+    else if (h === 'cowboy') { ctx.fillStyle = '#8d5a2b'; ctx.beginPath(); ctx.ellipse(0, by + 2, 19, 4.5, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.moveTo(-9, by + 1); ctx.quadraticCurveTo(-9, by - 15, 0, by - 11); ctx.quadraticCurveTo(9, by - 15, 9, by + 1); ctx.fill(); ctx.fillStyle = '#5d3a17'; ctx.fillRect(-9, by - 4, 18, 3); }
+    else if (h === 'bow') { ctx.fillStyle = '#ff4081'; ctx.beginPath(); ctx.moveTo(0, by + 1); ctx.lineTo(-13, by - 8); ctx.lineTo(-13, by + 8); ctx.moveTo(0, by + 1); ctx.lineTo(13, by - 8); ctx.lineTo(13, by + 8); ctx.fill(); ctx.beginPath(); ctx.arc(0, by + 1, 3.2, 0, 7); ctx.fill(); ctx.fillStyle = '#c2185b'; ctx.beginPath(); ctx.arc(0, by + 1, 2, 0, 7); ctx.fill(); }
+    else if (h === 'shades') { ctx.fillStyle = '#111'; rrect(-10, by + 8, 9, 7, 3); ctx.fill(); rrect(1, by + 8, 9, 7, 3); ctx.fill(); ctx.fillRect(-2, by + 10, 4, 2); ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fillRect(-8, by + 9.5, 3, 1.5); ctx.fillRect(3, by + 9.5, 3, 1.5); }
+    else if (h === 'beanie') { ctx.fillStyle = '#1e88e5'; ctx.beginPath(); ctx.moveTo(-12, by + 5); ctx.quadraticCurveTo(-12, by - 11, 0, by - 11); ctx.quadraticCurveTo(12, by - 11, 12, by + 5); ctx.fill(); ctx.fillStyle = '#90caf9'; ctx.fillRect(-12, by + 1, 24, 5); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, by - 12, 3.5, 0, 7); ctx.fill(); }
     ctx.restore();
     ctx.fillStyle = 'rgba(255,170,200,.9)';
     drips.forEach(d => { ctx.beginPath(); ctx.arc(d.x, d.y, 3, 0, 7); ctx.fill(); });
