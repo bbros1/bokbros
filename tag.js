@@ -1,19 +1,26 @@
 'use strict';
-// ---------- Tag: 2 players, 60 seconds, whoever is IT at the end loses ----------
+// ---------- Tag (platformer): 2 players, 60 seconds, whoever is IT at the end loses ----------
 (function () {
-  const W = 640, H = 480, R = 14, LIMIT = 60, SPEED = 220;
+  const W = 640, H = 480, LIMIT = 60, PWID = 12, PH = 30, SPEED = 230, G = 1500, JUMP = 560, FLOOR = 450;
   const cv = document.getElementById('tcanvas'), ctx = cv.getContext('2d');
   const el = id => document.getElementById(id);
-  const obs = [{ x: 150, y: 100, w: 30, h: 120 }, { x: 460, y: 260, w: 30, h: 120 }, { x: 290, y: 210, w: 60, h: 60 }];
-  let P, it, left, state = 'ready', cool, flash, raf, last;
+  // one-way platforms: jump up through them, land on top, press down to drop through
+  const plats = [
+    { x: 0, y: FLOOR, w: W }, // the ground
+    { x: 40, y: 360, w: 140 }, { x: 460, y: 360, w: 140 }, { x: 250, y: 300, w: 140 },
+    { x: 70, y: 230, w: 130 }, { x: 440, y: 230, w: 130 }, { x: 250, y: 160, w: 140 }, { x: 20, y: 120, w: 90 }, { x: 530, y: 120, w: 90 }
+  ];
+  let P, it, left, state = 'ready', cool, flash, raf, last, t = 0;
   const keys = {};
+  const CTRL = [{ l: 'a', r: 'd', up: 'w', down: 's' }, { l: 'arrowleft', r: 'arrowright', up: 'arrowup', down: 'arrowdown' }];
 
   document.querySelector('[data-game="tag"]').onclick = () => { el('hub').hidden = true; el('tag').hidden = false; reset(); };
   el('tback').onclick = () => { cancelAnimationFrame(raf); state = 'ready'; el('tag').hidden = true; el('hub').hidden = false; };
 
+  const mk = (x, c, n) => ({ x, y: FLOOR, vx: 0, vy: 0, ground: true, coyote: 0, dropT: 0, c, n, face: 1, step: 0 });
   function reset() {
     cancelAnimationFrame(raf);
-    P = [{ x: 90, y: H / 2, c: '#3ef0ff', n: 'Player 1' }, { x: W - 90, y: H / 2, c: '#ff4fd8', n: 'Player 2' }];
+    P = [mk(90, '#3ef0ff', 'Player 1'), mk(W - 90, '#ff4fd8', 'Player 2')];
     it = Math.random() < 0.5 ? 0 : 1; left = LIMIT; cool = 0; flash = 0; state = 'ready';
     el('ttime').textContent = LIMIT; el('tw1').textContent = save.tagW1 || 0; el('tw2').textContent = save.tagW2 || 0;
     el('tstatus').textContent = 'Press Space to start';
@@ -27,26 +34,28 @@
   }
   const status = () => { el('tstatus').textContent = P[it].n + ' is IT! Tag the other player!'; };
 
-  function pushOut(p) {
-    for (const o of obs) {
-      const cx = Math.max(o.x, Math.min(p.x, o.x + o.w)), cy = Math.max(o.y, Math.min(p.y, o.y + o.h));
-      let dx = p.x - cx, dy = p.y - cy; const d = Math.hypot(dx, dy);
-      if (d < R) { if (d > 0) { p.x += dx / d * (R - d); p.y += dy / d * (R - d); } else p.y = o.y - R; }
+  function move(p, c, dt, speed) {
+    const dir = (keys[c.r] ? 1 : 0) - (keys[c.l] ? 1 : 0);
+    p.vx = dir * speed; if (dir) p.face = dir;
+    p.step += Math.abs(p.vx) * dt * 0.06;
+    p.x = Math.max(PWID, Math.min(W - PWID, p.x + p.vx * dt));
+    p.coyote = p.ground ? 0.1 : Math.max(0, p.coyote - dt);
+    if (keys[c.up] && p.coyote > 0) { p.vy = -JUMP; p.ground = false; p.coyote = 0; }
+    if (keys[c.down]) p.dropT = 0.2;
+    p.dropT = Math.max(0, p.dropT - dt);
+    p.vy += G * dt;
+    const prev = p.y; p.y += p.vy * dt; p.ground = false;
+    if (p.vy >= 0) for (const pl of plats) {
+      if (pl.y === FLOOR || !p.dropT) if (prev <= pl.y + 1 && p.y >= pl.y && p.x + PWID > pl.x && p.x - PWID < pl.x + pl.w) { p.y = pl.y; p.vy = 0; p.ground = true; break; }
     }
+    if (p.y - PH < 0) { p.y = PH; p.vy = Math.max(0, p.vy); }
   }
-  function move(p, dx, dy, speed, dt) {
-    const m = Math.hypot(dx, dy) || 1;
-    p.x = Math.max(R, Math.min(W - R, p.x + dx / m * speed * dt));
-    p.y = Math.max(R, Math.min(H - R, p.y + dy / m * speed * dt));
-    pushOut(p);
-  }
-  const axis = (a, b) => (keys[a] ? 1 : 0) - (keys[b] ? 1 : 0);
 
   function update(dt) {
-    move(P[0], axis('d', 'a'), axis('s', 'w'), SPEED * (it === 0 ? 1.07 : 1), dt);
-    move(P[1], axis('arrowright', 'arrowleft'), axis('arrowdown', 'arrowup'), SPEED * (it === 1 ? 1.07 : 1), dt);
-    left -= dt; cool = Math.max(0, cool - dt); flash = Math.max(0, flash - dt);
-    if (cool <= 0 && Math.hypot(P[0].x - P[1].x, P[0].y - P[1].y) < R * 2) {
+    move(P[0], CTRL[0], dt, SPEED * (it === 0 ? 1.07 : 1));
+    move(P[1], CTRL[1], dt, SPEED * (it === 1 ? 1.07 : 1));
+    left -= dt; cool = Math.max(0, cool - dt); flash = Math.max(0, flash - dt); t += dt;
+    if (cool <= 0 && Math.abs(P[0].x - P[1].x) < PWID * 2 && Math.abs((P[0].y - PH / 2) - (P[1].y - PH / 2)) < PH) {
       it = 1 - it; cool = 1.2; flash = 0.4; status();
     }
     el('ttime').textContent = Math.max(0, Math.ceil(left));
@@ -72,31 +81,34 @@
   }
 
   function drawPlayer(i) {
-    const p = P[i], isIt = i === it;
-    if (isIt) { ctx.strokeStyle = '#ff3b3b'; ctx.lineWidth = 4; ctx.shadowColor = '#ff3b3b'; ctx.shadowBlur = 16; ctx.beginPath(); ctx.arc(p.x, p.y, R + 6 + Math.sin(performance.now() / 120) * 2, 0, 7); ctx.stroke(); ctx.shadowBlur = 0; }
-    else if (cool > 0 && Math.floor(cool * 10) % 2) ctx.globalAlpha = 0.45; // brief immunity blink
-    ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, R, 0, 7); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(p.x - 4, p.y - 3, 3.2, 0, 7); ctx.arc(p.x + 4, p.y - 3, 3.2, 0, 7); ctx.fill();
-    ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(p.x - 4, p.y - 3, 1.4, 0, 7); ctx.arc(p.x + 4, p.y - 3, 1.4, 0, 7); ctx.fill();
+    const p = P[i], isIt = i === it, cx = p.x, top = p.y - PH;
+    if (!isIt && cool > 0 && Math.floor(cool * 10) % 2) ctx.globalAlpha = 0.45; // brief immunity blink
+    if (isIt) { ctx.save(); ctx.shadowColor = '#ff3b3b'; ctx.shadowBlur = 18; ctx.strokeStyle = '#ff3b3b'; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(cx - PWID - 4, top - 4, PWID * 2 + 8, PH + 8, 10) : ctx.rect(cx - PWID - 4, top - 4, PWID * 2 + 8, PH + 8); ctx.stroke(); ctx.restore(); }
+    const sw = Math.sin(p.step) * (p.ground ? 5 : 0);
+    ctx.fillStyle = '#222'; ctx.fillRect(cx - 8 + sw, p.y - 6, 6, 6); ctx.fillRect(cx + 2 - sw, p.y - 6, 6, 6); // feet
+    ctx.fillStyle = p.c; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(cx - PWID, top, PWID * 2, PH - 4, 8) : ctx.rect(cx - PWID, top, PWID * 2, PH - 4); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(cx - 4 + p.face * 2, top + 10, 3.4, 0, 7); ctx.arc(cx + 5 + p.face * 2, top + 10, 3.4, 0, 7); ctx.fill();
+    ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(cx - 4 + p.face * 3.4, top + 10, 1.5, 0, 7); ctx.arc(cx + 5 + p.face * 3.4, top + 10, 1.5, 0, 7); ctx.fill();
     ctx.globalAlpha = 1;
     ctx.fillStyle = isIt ? '#ff6b6b' : '#fff'; ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
-    ctx.fillText(isIt ? 'IT' : 'P' + (i + 1), p.x, p.y - R - 12);
+    ctx.fillText(isIt ? 'IT' : 'P' + (i + 1), cx, top - 10);
   }
 
   function draw() {
-    ctx.fillStyle = flash > 0 ? '#2a1420' : '#101a2e'; ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = '#1c2c4a'; ctx.lineWidth = 1;
-    for (let x = 0; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-    for (let y = 0; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-    ctx.fillStyle = '#3a4a6e'; obs.forEach(o => ctx.fillRect(o.x, o.y, o.w, o.h));
-    ctx.strokeStyle = '#2b4a9a'; ctx.lineWidth = 3; ctx.strokeRect(1.5, 1.5, W - 3, H - 3);
+    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, flash > 0 ? '#3a1d2e' : '#1b2a4e'); g.addColorStop(1, flash > 0 ? '#2a1420' : '#101a2e');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(255,255,255,.06)'; [[90, 70, 40], [300, 40, 30], [520, 80, 36]].forEach(([x, y, r]) => { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.arc(x + r * 0.9, y + 6, r * 0.7, 0, 7); ctx.fill(); });
+    for (const pl of plats) {
+      if (pl.y === FLOOR) { ctx.fillStyle = '#4a3322'; ctx.fillRect(0, FLOOR, W, H - FLOOR); ctx.fillStyle = '#4caf50'; ctx.fillRect(0, FLOOR, W, 8); continue; }
+      ctx.fillStyle = '#6d4c2f'; ctx.fillRect(pl.x, pl.y, pl.w, 14);
+      ctx.fillStyle = '#4caf50'; ctx.fillRect(pl.x, pl.y - 3, pl.w, 8);
+    }
     P.forEach((_, i) => drawPlayer(i));
-    // timer bar
-    ctx.fillStyle = '#25254a'; ctx.fillRect(0, H - 6, W, 6);
-    ctx.fillStyle = left < 10 ? '#ff4a4a' : '#ffd23e'; ctx.fillRect(0, H - 6, W * Math.max(0, left) / LIMIT, 6);
+    ctx.fillStyle = '#25254a'; ctx.fillRect(0, 0, W, 6);
+    ctx.fillStyle = left < 10 ? '#ff4a4a' : '#ffd23e'; ctx.fillRect(0, 0, W * Math.max(0, left) / LIMIT, 6);
     if (state !== 'play') {
       ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fillRect(0, H / 2 - 44, W, 88);
-      ctx.fillStyle = '#fff'; ctx.font = 'bold 28px system-ui'; ctx.fillText(state === 'over' ? 'TIME!' : 'TAG', W / 2, H / 2 - 6);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 28px system-ui'; ctx.fillText(state === 'over' ? 'TIME!' : 'TAG PLATFORMER', W / 2, H / 2 - 6);
       ctx.font = '16px system-ui'; ctx.fillStyle = '#aab'; ctx.fillText('Press Space', W / 2, H / 2 + 22);
     }
   }
