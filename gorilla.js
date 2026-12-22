@@ -2,7 +2,7 @@
 // ---------- Gorilla Merge: drag gorillas together, then send them against the zookeepers ----------
 (function () {
   const W = 400, H = 560, FIELD = 290, CELL = 80, COLS = 5, ROWS = 3, BY = 300;
-  const DMG = [0, 3, 8, 20, 50, 120, 300, 750, 1900, 5000, 12000];
+  const DMG = [0, 6, 16, 40, 100, 240, 600, 1500, 3800, 10000, 24000];
   const NAMES = ['', 'Baby Gorilla', 'Gorilla', 'Banana Gorilla', 'Boxer Gorilla', 'Warrior Gorilla', 'Armored Gorilla', 'Ninja Gorilla', 'Samurai Gorilla', 'King Gorilla', 'Legendary Kong'];
   const ACC = ['', '', '', '🍌', '🥊', '⚔️', '🛡️', '🌀', '🗡️', '👑', '🔥'];
   const COL = ['', '#8d6e63', '#78909c', '#26a69a', '#42a5f5', '#7e57c2', '#ec407a', '#ef5350', '#ff7043', '#ffca28', '#ffd700'];
@@ -89,7 +89,7 @@
       g.cd -= dt; if (g.cd > 0) return;
       const lane = i % COLS; let tgt = null;
       keepers.forEach(k => { if (!k.dead && k.lane === lane && k.y > 0 && (!tgt || k.y > tgt.y)) tgt = k; });
-      if (tgt) { const p = cellXY(i); projs.push({ x: p.x, y: p.y - 10, k: tgt, dmg: DMG[g.lv], tx: tgt.lane * CELL + CELL / 2, ty: tgt.y }); g.cd = 0.9; g.kick = 0.15; }
+      if (tgt) { const p = cellXY(i); projs.push({ x: p.x, y: p.y - 10, k: tgt, dmg: DMG[g.lv], tx: tgt.lane * CELL + CELL / 2, ty: tgt.y }); g.cd = 0.7; g.kick = 0.15; }
     });
     projs.forEach(p => {
       const tx = p.k && !p.k.dead ? p.k.lane * CELL + CELL / 2 : p.tx, ty = p.k && !p.k.dead ? p.k.y : p.ty, dx = tx - p.x, dy = ty - p.y, d = Math.hypot(dx, dy);
