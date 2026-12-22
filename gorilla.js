@@ -46,7 +46,7 @@
   el('gsummon').onclick = summon; el('gstart').onclick = startWave;
 
   function spawnKeeper(type) {
-    const base = 12 * Math.pow(1.35, wave - 1), sp = Math.min(32, 14 + wave * 0.35); // slower march
+    const base = 6 * Math.pow(1.3, wave - 1), sp = Math.min(32, 14 + wave * 0.35); // slower march
     const d = { reg: { hp: 1, sp: 1, e: '🤠', s: 26, dmg: 10 }, tall: { hp: 2.5, sp: 0.8, e: '🧑‍🌾', s: 32, dmg: 20 }, fast: { hp: 0.7, sp: 1.5, e: '🏃', s: 26, dmg: 8 }, boss: { hp: 10, sp: 0.6, e: '👮', s: 46, dmg: 50 } }[type];
     keepers.push({ lane: Math.floor(Math.random() * COLS), y: -20, hp: base * d.hp, max: base * d.hp, speed: sp * d.sp, e: d.e, s: d.s, dmg: d.dmg, type });
   }
