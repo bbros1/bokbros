@@ -35,6 +35,8 @@
       <button class="card" data-game="redlight"><div class="ico">&#128678;</div><h3>Red Light, Green Light</h3><p>Run when it's green. Freeze when the doll turns around.</p></button>
       <button class="card" data-game="hunt"><div class="ico">&#127968;</div><h3>Apple's Hide &amp; Seek</h3><p>You're an apple in a big house. Find your friends hiding in every room.</p></button>
       <button class="card" data-game="snowman"><div class="ico">&#9924;</div><h3>Snowman Dodge</h3><p>Jump and duck to dodge snowballs, and keep your hat on!</p></button>
+      <button class="card" data-game="baseball"><div class="ico">&#9918;</div><h3>Home Run Derby</h3><p>Time your swing and smash the baseball as far as you can.</p></button>
+      <button class="card" data-game="hoops"><div class="ico">&#127936;</div><h3>Hoops Showdown</h3><p>Grab the ball and shoot it over the defender into the hoop.</p></button>
       <button class="card" data-game="rps"><div class="ico">&#9994;</div><h3>Rock Paper Scissors+</h3><p>Best-of matches, power-ups, a smart opponent.</p></button>
     </div>
   </main>
@@ -244,6 +246,30 @@
     <p class="hint">You're a snowman, and the kids have started a snowball fight! <b>Run</b> with the arrow keys or A and D, <b>jump</b> with Up, W or Space, and <b>duck</b> with Down or S. <b>Low snowballs roll along the ground</b>, so jump over them. <b>High snowballs fly at head height</b>, so duck under them. <b>Lobbed snowballs</b> come down from above at the spot marked on the ground, so run out of the way. Each hit knocks a piece off you: first your hat 🎩, then your carrot nose 🥕, and a third hit means you fall apart. The longer you survive, the faster and thicker the snowballs fly. You get 10 points per second survived and 5 for every snowball you dodge. Every 100 points gives 1 XP. On a touch screen, touch the side of the snowman you want to run to, touch above it to jump and below it to duck. Press Space to play again.</p>
   </section>
 
+  <section id="baseball" hidden>
+    <button class="back" id="bbback">&larr; Hub</button>
+    <h2>Home Run Derby</h2>
+    <div class="status" id="bbstatus">Move the mouse up and down to aim the bat. Click or press Space to swing!</div>
+    <div class="look" id="bblook"></div>
+    <canvas id="bbcanvas" width="640" height="420"></canvas>
+    <div class="namebox" id="nb-baseball" hidden><span id="nbm-baseball"></span> <input id="nbi-baseball" maxlength="12" placeholder="Your name"> <button id="nbb-baseball">Save score</button></div>
+    <div class="score">Total <b id="bbscore">0</b> ft &middot; Pitches left <b id="bbleft">10</b> &middot; Longest hit <b id="bbhit">0</b> ft &middot; Best <b id="bbbest">0</b></div>
+    <div class="lb"><h3>Leaderboard: farthest total distance</h3><ol id="lb-baseball"></ol></div>
+    <p class="hint">You get <b>10 pitches</b>, and your score is the total distance your hits travel in feet. <b>Aim the bat</b> by moving the mouse up and down (or W and S or the up and down arrows, or drag your finger), then <b>click, tap or press Space</b> to swing. Swing when the ball reaches the plate: a swing that's <b>perfectly timed and lined up with the ball</b> sends it flying. Hitting a little <b>under the middle of the ball</b> sends it up into the air for a long fly ball. Hitting the middle of the ball gives a line drive, and hitting the top of it gives a grounder. Pitchers throw fastballs, curveballs that drop late, and slow changeups, and they get faster as you go. Sending a ball over the outfield fence is a <b>HOME RUN</b> with a +50 bonus. Every 200 feet gives 1 XP. Press Space to play again. Use the <b>Customize your team</b> panel to type your team name and pick your jersey number and color. They show up on your uniform, and your look is remembered.</p>
+  </section>
+
+  <section id="hoops" hidden>
+    <button class="back" id="hpback">&larr; Hub</button>
+    <h2>Hoops Showdown</h2>
+    <div class="status" id="hpstatus">Run with A and D (or the arrow buttons) and grab the ball!</div>
+    <canvas id="hpcanvas" width="640" height="420"></canvas>
+    <div class="gbtns"><button class="pbtn" id="hpl">&#9664; Left</button><button class="pbtn" id="hpr">Right &#9654;</button></div>
+    <div class="namebox" id="nb-hoops" hidden><span id="nbm-hoops"></span> <input id="nbi-hoops" maxlength="12" placeholder="Your name"> <button id="nbb-hoops">Save score</button></div>
+    <div class="score">Score <b id="hpscore">0</b> &middot; Time <b id="hptime">60</b> &middot; Baskets <b id="hpbaskets">0</b> &middot; Best <b id="hpbest">0</b></div>
+    <div class="lb"><h3>Leaderboard: top scorers</h3><ol id="lb-hoops"></ol></div>
+    <p class="hint">The ball is loose on the court, so <b>run over and grab it</b> with A and D (or the arrow keys). Once you have it, <b>aim</b> with the mouse (or W and S to tilt the angle, or drag your finger) and <b>hold Space, the mouse button or your finger to charge your shot</b>. The power bar swings up and down, so let go at the right moment to shoot. The dots show where the start of your shot will go. The <b>defender</b> stands in front of the hoop and <b>jumps to block your shot</b>, so you have to throw a <b>high arc over his head</b> and drop it through the hoop. You have <b>60 seconds</b>, and every basket adds 4 seconds. A shot is worth 2 points, or <b>3 points from far away</b> (the left side of the court), and a clean <b>swish</b> that doesn't touch the rim gives +1. The defender gets faster after every basket. Every 5 points gives 1 XP. Press Space to play again.</p>
+  </section>
+
   <section id="rps" hidden>
     <button class="back" id="rback">&larr; Hub</button>
     <h2>Rock Paper Scissors+</h2>
@@ -293,5 +319,7 @@
   <script src="redlight.js"></script>
   <script src="hunt.js"></script>
   <script src="snowman.js"></script>
+  <script src="baseball.js"></script>
+  <script src="hoops.js"></script>
 </body>
 </html>
