@@ -1,5 +1,5 @@
 'use strict';
-// ---------- Snowman Dodge: jump and duck to dodge snowballs (leaderboard id 'snowman') ----------
+// ---------- Snowball Dodge: jump and duck to dodge snowballs (leaderboard id 'snowman') ----------
 (function () {
   const W = 640, H = 420, GY = 340, GRAV = 2100, JUMP = 680, RUN = 230;
   const cv = document.getElementById('smcanvas'), ctx = cv.getContext('2d');
@@ -120,7 +120,7 @@
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.font = 'bold 26px system-ui'; ctx.lineWidth = 5; ctx.strokeStyle = '#000'; ctx.fillStyle = '#fff'; ctx.strokeText(score, 14, 34); ctx.fillText(score, 14, 34);
     ctx.textAlign = 'right'; ctx.font = '22px serif'; ctx.fillStyle = '#fff'; ctx.fillText((hits < 1 ? '🎩' : '·') + (hits < 2 ? '🥕' : '·') + (hits < 3 ? '⛄' : '·'), W - 14, 32);
     ctx.textAlign = 'center';
-    if (state === 'ready') { ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, 100, W, 110); ctx.fillStyle = '#fff'; ctx.font = 'bold 30px system-ui'; ctx.fillText('SNOWMAN DODGE', W / 2, 142); ctx.font = '16px system-ui'; ctx.fillText('Jump over low snowballs, duck under high ones,', W / 2, 172); ctx.fillText('and run away from the lobbed ones. Move to start!', W / 2, 194); }
+    if (state === 'ready') { ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, 100, W, 110); ctx.fillStyle = '#fff'; ctx.font = 'bold 30px system-ui'; ctx.fillText('SNOWBALL DODGE', W / 2, 142); ctx.font = '16px system-ui'; ctx.fillText('Jump over low snowballs, duck under high ones,', W / 2, 172); ctx.fillText('and run away from the lobbed ones. Move to start!', W / 2, 194); }
     if (state === 'over') { ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(0, 100, W, 110); ctx.fillStyle = '#fff'; ctx.font = 'bold 30px system-ui'; ctx.fillText('YOU FELL APART!', W / 2, 142); ctx.font = '17px system-ui'; ctx.fillText('Score ' + score + ' · ' + dodged + ' dodged', W / 2, 172); ctx.fillText('Press Space to try again', W / 2, 196); }
   }
 
