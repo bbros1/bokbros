@@ -33,7 +33,7 @@ select { background:var(--panel); color:var(--txt); border:1px solid #2b2b55; bo
 .cell.win { background:#2d2a10; border-color:var(--acc); animation:pulse .6s infinite alternate; }
 .cell.target { border-color:#ff4a4a; box-shadow:0 0 12px #ff4a4a88; }
 @keyframes pulse { to { transform:scale(1.07); } }
-#scanvas, #dcanvas, #hcanvas, #tcanvas, #flcanvas, #pcanvas, #dinocanvas, #eggcanvas, #gcanvas, #bncanvas, #rlcanvas, #hncanvas, #smcanvas, #bbcanvas, #hpcanvas, #sccanvas, #skcanvas, #bscanvas { display:block; margin:0 auto; width:min(92vw,480px); height:auto; background:#0e0e1e; border:2px solid #2b2b55; border-radius:12px; touch-action:none; }
+#scanvas, #dcanvas, #hcanvas, #tcanvas, #flcanvas, #pcanvas, #dinocanvas, #eggcanvas, #gcanvas, #bncanvas, #rlcanvas, #hncanvas, #smcanvas, #bbcanvas, #hpcanvas, #sccanvas, #skcanvas { display:block; margin:0 auto; width:min(92vw,480px); height:auto; background:#0e0e1e; border:2px solid #2b2b55; border-radius:12px; touch-action:none; }
 .pl { color:var(--mut); font-size:.85rem; display:flex; align-items:center; gap:.4rem; }
 .pl input { background:var(--panel); color:var(--txt); border:1px solid #2b2b55; border-radius:8px; padding:.4rem .6rem; font:inherit; width:9rem; }
 .lb { max-width:340px; margin:1.5rem auto 0; background:var(--panel); border:1px solid #2b2b55; border-radius:12px; padding:.8rem 1.2rem; }

@@ -39,7 +39,6 @@
       <button class="card" data-game="hoops"><div class="ico">&#127936;</div><h3>Hoops Showdown</h3><p>Grab the ball and shoot it over the defender into the hoop.</p></button>
       <button class="card" data-game="soccer"><div class="ico">&#9917;</div><h3>Soccer Stars</h3><p>A full 11v11 match. Pass, through-ball, lob, tackle and score!</p></button>
       <button class="card" data-game="seeker"><div class="ico">&#128294;</div><h3>Hide From the Seeker</h3><p>Sneak through a dark house, grab the keys and hide from the seeker.</p></button>
-      <button class="card" data-game="blockstack"><div class="ico">&#129521;</div><h3>Block Stack</h3><p>Rotate and drop falling blocks to clear lines. Don't reach the top!</p></button>
       <button class="card" data-game="rps"><div class="ico">&#9994;</div><h3>Rock Paper Scissors+</h3><p>Best-of matches, power-ups, a smart opponent.</p></button>
     </div>
   </main>
@@ -298,17 +297,6 @@
     <p class="hint">You're sneaking through a dark house with a seeker patrolling it. <b>Collect all the keys</b>, then run to the <b>glowing exit door</b> (top right) to clear the level. <b>Move</b> with the arrow keys or WASD, <b>jump</b> with Space, and use <b>Up/Down on a ladder</b> to climb. Press <b>Down</b> in front of a <b>closet, barrel or bush</b> to hide (the seeker can't see you in there), and press Up or move to come out. The seeker has a flashlight and spots you if you're in the beam on the same floor. Every so often he walks over to <b>check a hiding spot</b> (it flashes with a ?) and if you're inside you're caught, so leave before he gets there! You have <b>3 lives</b>. Clearing a level scores <b>100 x the level</b> (+50 if you haven't been caught), and each key is 10 points. More keys and a faster seeker come each level, and a second seeker joins at level 4. Every 50 points gives 1 XP.</p>
   </section>
 
-  <section id="blockstack" hidden>
-    <button class="back" id="bsback">&larr; Hub</button>
-    <h2>Block Stack</h2>
-    <div class="status" id="bsstatus">Press Space or click to start.</div>
-    <canvas id="bscanvas" width="480" height="540"></canvas>
-    <div class="gbtns"><button class="pbtn" id="bsleft">&larr;</button><button class="pbtn" id="bsrot">Rotate</button><button class="pbtn" id="bsright">&rarr;</button><button class="pbtn" id="bsdown">Soft drop</button><button class="pbtn" id="bsdrop">Drop</button><button class="pbtn" id="bshold">Hold</button></div>
-    <div class="namebox" id="nb-blockstack" hidden><span id="nbm-blockstack"></span> <input id="nbi-blockstack" maxlength="12" placeholder="Your name"> <button id="nbb-blockstack">Save score</button></div>
-    <div class="score">Score <b id="bsscore">0</b> &middot; Level <b id="bslevel">1</b> &middot; Lines <b id="bslines">0</b> &middot; Best <b id="bsbest">0</b></div>
-    <div class="lb"><h3>Leaderboard: top stackers</h3><ol id="lb-blockstack"></ol></div>
-    <p class="hint">Pieces fall into the well. <b>Left/Right</b> (or A/D) move them, <b>Up or X</b> rotates, <b>Z</b> rotates back, <b>Down</b> drops faster, <b>Space</b> hard-drops, and <b>C or Shift</b> holds a piece for later (once per piece). P pauses. A ghost outline shows where it will land. Fill a whole row to clear it: <b>1 line = 100, 2 = 300, 3 = 500, 4 at once = 800</b> (times your level), plus combo bonuses for clearing on back-to-back pieces. You level up every 10 lines and the blocks fall faster. The game ends when the stack reaches the top. Every 500 points gives 1 XP.</p>
-  </section>
 
   <section id="rps" hidden>
     <button class="back" id="rback">&larr; Hub</button>
@@ -363,6 +351,5 @@
   <script src="hoops.js"></script>
   <script src="soccer.js"></script>
   <script src="seeker.js"></script>
-  <script src="blockstack.js"></script>
 </body>
 </html>
