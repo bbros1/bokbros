@@ -37,6 +37,8 @@
       <button class="card" data-game="snowman"><div class="ico">&#9924;</div><h3>Snowman Dodge</h3><p>Jump and duck to dodge snowballs, and keep your hat on!</p></button>
       <button class="card" data-game="baseball"><div class="ico">&#9918;</div><h3>Home Run Derby</h3><p>Time your swing and smash the baseball as far as you can.</p></button>
       <button class="card" data-game="hoops"><div class="ico">&#127936;</div><h3>Hoops Showdown</h3><p>Grab the ball and shoot it over the defender into the hoop.</p></button>
+      <button class="card" data-game="soccer"><div class="ico">&#9917;</div><h3>Soccer Stars</h3><p>A full 11v11 match. Pass, through-ball, lob, tackle and score!</p></button>
+      <button class="card" data-game="seeker"><div class="ico">&#128294;</div><h3>Hide From the Seeker</h3><p>Sneak through a dark house, grab the keys and hide from the seeker.</p></button>
       <button class="card" data-game="rps"><div class="ico">&#9994;</div><h3>Rock Paper Scissors+</h3><p>Best-of matches, power-ups, a smart opponent.</p></button>
     </div>
   </main>
@@ -270,6 +272,31 @@
     <p class="hint">The ball is loose on the court, so <b>run over and grab it</b> with A and D (or the arrow keys). Once you have it, <b>aim</b> with the mouse (or W and S to tilt the angle, or drag your finger) and <b>hold Space, the mouse button or your finger to charge your shot</b>. The power bar swings up and down, so let go at the right moment to shoot. The dots show where the start of your shot will go. The <b>defender</b> stands in front of the hoop and <b>jumps to block your shot</b>, so you have to throw a <b>high arc over his head</b> and drop it through the hoop. You have <b>60 seconds</b>, and every basket adds 4 seconds. A shot is worth 2 points, or <b>3 points from far away</b> (the left side of the court), and a clean <b>swish</b> that doesn't touch the rim gives +1. The defender gets faster after every basket. Every 5 points gives 1 XP. Press Space to play again.</p>
   </section>
 
+  <section id="soccer" hidden>
+    <button class="back" id="scback">&larr; Hub</button>
+    <h2>Soccer Stars</h2>
+    <div class="status" id="scstatus">Pick a difficulty, then press Space or click the pitch to kick off!</div>
+    <div class="gbtns"><button class="pbtn" id="scd0">Easy</button><button class="pbtn on" id="scd1">Normal</button><button class="pbtn" id="scd2">Hard</button></div>
+    <canvas id="sccanvas" width="800" height="450"></canvas>
+    <div class="gbtns"><button class="pbtn" id="scshoot">Shoot (hold)</button><button class="pbtn" id="scpass">Pass</button><button class="pbtn" id="scthru">Through</button><button class="pbtn" id="sclob">Lob</button><button class="pbtn" id="scsprint">Sprint (hold)</button><button class="pbtn" id="scslide">Slide</button></div>
+    <div class="namebox" id="nb-soccer" hidden><span id="nbm-soccer"></span> <input id="nbi-soccer" maxlength="12" placeholder="Your name"> <button id="nbb-soccer">Save score</button></div>
+    <div class="score">You <b id="scyou">0</b> &ndash; <b id="sccpu">0</b> CPU &middot; Time <b id="sctime">1:30</b> &middot; Best <b id="scbest">0</b></div>
+    <div class="lb"><h3>Leaderboard: top strikers</h3><ol id="lb-soccer"></ol></div>
+    <p class="hint">A full <b>11 v 11 match</b> (4-4-2) against the computer, played over 90 match minutes. You're in blue, attacking the <b>right</b> goal, and you control the highlighted player. <b>Move</b> with the arrow keys or WASD and hold <b>Shift</b> to sprint. <b>Passing:</b> hold a direction and press <b>E</b> for a short pass (a ring shows who will get it), <b>Q</b> for a through ball into space, or <b>F</b> for a lofted long pass. <b>Shooting:</b> hold <b>Space</b> to charge and let go to fire; a longer charge means a harder, higher shot but an overcooked one goes wild. <b>Defending:</b> <b>Space</b> lunges at the ball carrier, <b>C</b> is a sliding tackle (risky: mistime it and it's a foul), and <b>E</b> or <b>Q</b> switches to the nearest teammate. The ball also goes out for <b>throw-ins, corners and goal kicks</b>, and fouls give free kicks. On a touch screen, drag on the pitch to run and use the buttons below. Score: <b>100 per goal, +300 for a win (+100 for a draw), +150 for a clean sheet</b>, times x1 Easy, x1.5 Normal, x2 Hard. Every 100 points is 1 XP. Press Space to play again.</p>
+  </section>
+
+  <section id="seeker" hidden>
+    <button class="back" id="skback">&larr; Hub</button>
+    <h2>Hide From the Seeker</h2>
+    <div class="status" id="skstatus">Collect the keys, then reach the glowing door. Hide from the seeker!</div>
+    <canvas id="skcanvas" width="800" height="450"></canvas>
+    <div class="gbtns"><button class="pbtn" id="skleft">&larr;</button><button class="pbtn" id="skright">&rarr;</button><button class="pbtn" id="skjump">Jump</button><button class="pbtn" id="skup">Up</button><button class="pbtn" id="skdown">Down / Hide</button></div>
+    <div class="namebox" id="nb-seeker" hidden><span id="nbm-seeker"></span> <input id="nbi-seeker" maxlength="12" placeholder="Your name"> <button id="nbb-seeker">Save score</button></div>
+    <div class="score">Level <b id="sklevel">1</b> &middot; Keys <b id="skkeys">0/3</b> &middot; Lives <b id="sklives">&#10084;&#10084;&#10084;</b> &middot; Score <b id="skscore">0</b> &middot; Best <b id="skbest">0</b></div>
+    <div class="lb"><h3>Leaderboard: best hiders</h3><ol id="lb-seeker"></ol></div>
+    <p class="hint">You're sneaking through a dark house with a seeker patrolling it. <b>Collect all the keys</b>, then run to the <b>glowing exit door</b> (top right) to clear the level. <b>Move</b> with the arrow keys or WASD, <b>jump</b> with Space, and use <b>Up/Down on a ladder</b> to climb. Press <b>Down</b> in front of a <b>closet, barrel or bush</b> to hide (the seeker can't see you in there), and press Up or move to come out. The seeker has a flashlight and spots you if you're in the beam on the same floor. Every so often he walks over to <b>check a hiding spot</b> (it flashes with a ?) and if you're inside you're caught, so leave before he gets there! You have <b>3 lives</b>. Clearing a level scores <b>100 x the level</b> (+50 if you haven't been caught), and each key is 10 points. More keys and a faster seeker come each level, and a second seeker joins at level 4. Every 50 points gives 1 XP.</p>
+  </section>
+
   <section id="rps" hidden>
     <button class="back" id="rback">&larr; Hub</button>
     <h2>Rock Paper Scissors+</h2>
@@ -321,5 +348,7 @@
   <script src="snowman.js"></script>
   <script src="baseball.js"></script>
   <script src="hoops.js"></script>
+  <script src="soccer.js"></script>
+  <script src="seeker.js"></script>
 </body>
 </html>
