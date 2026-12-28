@@ -57,10 +57,12 @@
     let dx = (keys.arrowright || keys.d ? 1 : 0) - (keys.arrowleft || keys.a ? 1 : 0);
     let dy = (keys.arrowdown || keys.s ? 1 : 0) - (keys.arrowup || keys.w ? 1 : 0);
     if (touch) { const tx = touch.x - p.x, ty = touch.y - p.y, d = Math.hypot(tx, ty); if (d > 4) { dx = tx / d; dy = ty / d; } }
+    let sm = 1; const st = window.bbStick; // on-screen joystick (analog): speed follows how far the stick is pushed
+    if (st && (st.x || st.y)) { dx = st.x; dy = st.y; sm = Math.min(1, Math.hypot(dx, dy)); }
     const m = Math.hypot(dx, dy) || 1;
     p.moving = !!(dx || dy);
-    p.x = Math.max(14, Math.min(W - 14, p.x + dx / m * 270 * dt));
-    p.y = Math.max(30, Math.min(H - 20, p.y + dy / m * 270 * dt));
+    p.x = Math.max(14, Math.min(W - 14, p.x + dx / m * 270 * sm * dt));
+    p.y = Math.max(30, Math.min(H - 20, p.y + dy / m * 270 * sm * dt));
     t += dt; score = Math.floor(t * 10); inv = Math.max(0, inv - dt);
     spawnT -= dt;
     if (spawnT <= 0) { rocks.push(makeRock()); spawnT = Math.max(0.22, 0.9 - t * 0.012); }

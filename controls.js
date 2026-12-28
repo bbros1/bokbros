@@ -6,7 +6,7 @@
   const ARR = ['ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight'];
   const CFG = {
     snake: [D4(...ARR, 'tap'), A(' ', 'Restart', 'tap')],
-    dodge: [D4(...ARR, 'hold'), A(' ', 'Start / Again', 'tap')],
+    dodge: [{ type: 'stick' }],
     hockey: [D4(...ARR, 'hold'), A(' ', 'Start', 'tap')],
     egg: [D4(...ARR, 'hold'), A(' ', 'Start / Again', 'tap')],
     bounce: [D4(...ARR, 'hold'), A(' ', 'Start / Again', 'tap')],
@@ -28,11 +28,22 @@
     b.addEventListener('contextmenu', e => e.preventDefault());
   }
   const mkBtn = (label, cls) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tp-btn ' + (cls || ''); b.textContent = label; b.onmousedown = e => e.preventDefault(); return b; };
+  function makeStick() {
+    const base = document.createElement('div'); base.className = 'tp-stick'; const knob = document.createElement('div'); knob.className = 'tp-knob'; base.appendChild(knob);
+    const R = 52; let active = false;
+    const set = (x, y) => { window.bbStick = { x, y }; };
+    const move = e => { const r = base.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; let dx = e.clientX - cx, dy = e.clientY - cy; const d = Math.hypot(dx, dy); if (d > R) { dx = dx / d * R; dy = dy / d * R; } knob.style.transform = 'translate(' + dx + 'px,' + dy + 'px)'; const k = Math.hypot(dx, dy) / R; set(k < 0.12 ? 0 : dx / R, k < 0.12 ? 0 : dy / R); };
+    const end = () => { if (!active) return; active = false; knob.style.transform = 'translate(0,0)'; knob.classList.remove('on'); set(0, 0); };
+    base.addEventListener('pointerdown', e => { e.preventDefault(); active = true; knob.classList.add('on'); try { base.setPointerCapture(e.pointerId); } catch (x) { } fire('keydown', ' '); setTimeout(() => fire('keyup', ' '), 60); move(e); });
+    base.addEventListener('pointermove', e => { if (active) { e.preventDefault(); move(e); } });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => base.addEventListener(ev, end)); base.addEventListener('contextmenu', e => e.preventDefault());
+    return base;
+  }
   Object.keys(CFG).forEach(id => {
     const sec = document.getElementById(id), cv = sec && sec.querySelector('canvas'); if (!cv) return;
     const pad = document.createElement('div'); pad.className = 'touchpad';
     CFG[id].forEach(c => {
-      if (c.type === 'dpad') {
+      if (c.type === 'stick') { pad.appendChild(makeStick()); } else if (c.type === 'dpad') {
         const g = document.createElement('div'); g.className = 'tp-dpad';
         [['▲', c.up, 'tp-u'], ['◀', c.left, 'tp-l'], ['▼', c.down, 'tp-d'], ['▶', c.right, 'tp-r']].forEach(([lab, key, cl]) => { const b = mkBtn(lab, cl); bind(b, key, c.mode); g.appendChild(b); });
         pad.appendChild(g);
